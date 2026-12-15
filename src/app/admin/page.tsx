@@ -382,6 +382,7 @@ export default function AdminPage() {
   const [clientId, setClientId] = useState(ENV_CLIENT_ID);
   const [input, setInput] = useState(ENV_CLIENT_ID);
   const [hydrated, setHydrated] = useState(false);
+  const [editorReady, setEditorReady] = useState(false);
 
   useEffect(() => {
     const saved = window.localStorage.getItem(LOCAL_KEY);
@@ -391,6 +392,25 @@ export default function AdminPage() {
     }
     setHydrated(true);
   }, []);
+
+  useEffect(() => {
+    if (!hydrated || !clientId || editorReady) return;
+
+    if (document.getElementById("nc-root")) {
+      setEditorReady(true);
+      return;
+    }
+
+    const observer = new MutationObserver(() => {
+      if (document.getElementById("nc-root")) {
+        setEditorReady(true);
+        observer.disconnect();
+      }
+    });
+
+    observer.observe(document.body, { childList: true, subtree: true });
+    return () => observer.disconnect();
+  }, [clientId, editorReady, hydrated]);
 
   useEffect(() => {
     if (!hydrated || !clientId) return;
@@ -410,10 +430,19 @@ export default function AdminPage() {
     }
 
     const script = document.createElement("script");
-    script.src = "https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js";
+    script.src = "/admin/decap-cms.js";
     script.async = true;
     script.dataset.decapCms = "true";
     script.onload = init;
+    script.onerror = () => {
+      script.remove();
+      const fallback = document.createElement("script");
+      fallback.src = "https://unpkg.com/decap-cms@3.19.0/dist/decap-cms.js";
+      fallback.async = true;
+      fallback.dataset.decapCms = "true";
+      fallback.onload = init;
+      document.body.appendChild(fallback);
+    };
     document.body.appendChild(script);
   }, [clientId, hydrated]);
 
@@ -477,7 +506,7 @@ export default function AdminPage() {
   }
 
   return (
-    <main className="min-h-screen bg-paper">
+    <main className="min-h-screen bg-paper" style={editorReady ? { display: "none" } : undefined}>
       <div className="mx-auto max-w-6xl px-4 py-10">
         <p className="kicker text-ink-soft">Content manager</p>
         <h1 className="mt-2 font-display text-4xl uppercase tracking-[-0.03em]">Loading editor…

@@ -75,6 +75,8 @@ All personal/project content is centralized in `src/data/`:
 
 The site includes a Decap CMS editor at **`/admin/`**. It edits the JSON files in `src/data/content/` through GitHub, so you do not need to edit code manually. After you click Publish in the CMS, GitHub receives a commit and Vercel rebuilds the site automatically.
 
+The CMS script is served locally from `public/admin/decap-cms.js` (pinned to Decap CMS 3.19.0) so the editor does not depend on a slow third-party CDN.
+
 ### One-time setup
 
 1. In GitHub, go to **Settings → Developer settings → OAuth Apps → New OAuth App**.
