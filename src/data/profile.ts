@@ -21,6 +21,9 @@ export interface ProfileData {
   cvFileName: string;
   portraitImage: string;
   portraitAlt: string;
+  heroImage: string;
+  heroImageAlt: string;
+  heroCaption: string;
   availability: string;
 }
 

@@ -63,14 +63,14 @@ export function Hero() {
               <figure className="editorial-frame overflow-hidden">
                 <div className="relative">
                   <ProjectImage
-                    src="/images/projects/networking-labs/winbox-wireless-bridge.jpg"
-                    alt="WinBox wireless bridge practicum capture used as the editorial cover image"
+                    src={profile.heroImage}
+                    alt={profile.heroImageAlt}
                     className="aspect-[4/5] w-full bw-image"
                     priority
                   />
                   <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/45 to-transparent p-5 text-paper">
                     <p className="kicker text-paper/75">Cover story</p>
-                    <p className="mt-1 font-serif text-2xl italic">Real practicum, real learning.</p>
+                    <p className="mt-1 font-serif text-2xl italic">{profile.heroCaption}</p>
                   </div>
                 </div>
                 <figcaption className="flex items-center justify-between gap-4 border-t border-ink px-4 py-3">

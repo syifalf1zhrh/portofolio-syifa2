@@ -23,6 +23,9 @@
     "cvFileName": "cv.pdf",
     "portraitImage": "/images/profile/portrait-placeholder.svg",
     "portraitAlt": "Portrait placeholder for Syifa Alfi Zahrah. Replace this file when a photo is ready.",
+    "heroImage": "/images/projects/networking-labs/winbox-wireless-bridge.jpg",
+    "heroImageAlt": "WinBox wireless bridge practicum capture used as the editorial cover image",
+    "heroCaption": "Real practicum, real learning.",
     "availability": "Open to a first IT internship"
   }
 }

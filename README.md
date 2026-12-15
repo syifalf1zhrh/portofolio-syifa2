@@ -91,6 +91,7 @@ The site includes a Decap CMS editor at **`/admin/`**. It edits the JSON files i
 ### What you can edit in the CMS
 
 - Profile, bio, contact details, CV path, portrait image
+- Homepage cover photo, alt text, and caption (the main “image 1” photo)
 - Projects: add/edit/hide entries, upload cover and gallery images
 - Skills, certificates, languages
 - Activities/experience
