@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" fill="none">
+  <rect width="1200" height="800" fill="#EFEAE1"/>
+  <rect x="40" y="40" width="1120" height="720" stroke="#D8CFC2" stroke-width="1.5"/>
+  <rect x="420" y="210" width="360" height="60" stroke="#181817" stroke-width="1.5"/>
+  <rect x="420" y="290" width="360" height="60" stroke="#7A2E3A" stroke-width="1.5"/>
+  <rect x="420" y="370" width="360" height="60" stroke="#181817" stroke-width="1.5"/>
+  <text x="600" y="510" text-anchor="middle" font-family="Georgia, serif" font-size="38" fill="#181817">Campus Lost &amp; Found — Web Application</text>
+  <text x="600" y="560" text-anchor="middle" font-family="monospace" font-size="16" letter-spacing="2" fill="#7A2E3A">EDITABLE IMAGE PLACEHOLDER • SUPABASE &amp; NEXT.JS APP</text>
+  <text x="600" y="605" text-anchor="middle" font-family="monospace" font-size="14" fill="#5C5852">Path: public/images/projects/lost-and-found-placeholder.svg</text>
+</svg>

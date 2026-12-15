@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" fill="none">
+  <rect width="1200" height="800" fill="#EFEAE1"/>
+  <rect x="40" y="40" width="1120" height="720" stroke="#D8CFC2" stroke-width="1.5"/>
+  <rect x="430" y="190" width="340" height="230" stroke="#181817" stroke-width="1.5"/>
+  <line x1="430" y1="245" x2="770" y2="245" stroke="#D8CFC2" stroke-width="1.5"/>
+  <circle cx="600" cy="330" r="34" stroke="#7A2E3A" stroke-width="1.5"/>
+  <circle cx="600" cy="330" r="8" fill="#7A2E3A"/>
+  <text x="600" y="495" text-anchor="middle" font-family="Georgia, serif" font-size="38" fill="#181817">Smart Farm Cabai — IoT Prototype</text>
+  <text x="600" y="545" text-anchor="middle" font-family="monospace" font-size="16" letter-spacing="2" fill="#7A2E3A">EDITABLE IMAGE PLACEHOLDER • HARDWARE PHOTO / DEMO FRAME</text>
+  <text x="600" y="590" text-anchor="middle" font-family="monospace" font-size="14" fill="#5C5852">Path: public/images/projects/smart-farm-placeholder.svg</text>
+</svg>

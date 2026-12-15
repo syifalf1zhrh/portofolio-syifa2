@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1000" viewBox="0 0 800 1000" fill="none">
+  <rect width="800" height="1000" fill="#EFEAE1"/>
+  <rect x="32" y="32" width="736" height="936" stroke="#D8CFC2" stroke-width="1.5"/>
+  <circle cx="400" cy="390" r="145" stroke="#7A2E3A" stroke-width="1.5" stroke-dasharray="6 6"/>
+  <text x="400" y="408" text-anchor="middle" font-family="Georgia, serif" font-size="88" fill="#181817" font-style="italic">SAZ</text>
+  <line x1="220" y1="620" x2="580" y2="620" stroke="#D8CFC2" stroke-width="1.5"/>
+  <text x="400" y="675" text-anchor="middle" font-family="monospace" font-size="18" letter-spacing="3" fill="#7A2E3A">PROFILE PORTRAIT PLACEHOLDER</text>
+  <text x="400" y="712" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#5C5852">Replace with your photo at:</text>
+  <text x="400" y="742" text-anchor="middle" font-family="monospace" font-size="15" fill="#181817">public/images/profile/portrait-placeholder.svg</text>
+</svg>

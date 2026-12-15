@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" fill="none">
+  <rect width="1200" height="800" fill="#EFEAE1"/>
+  <rect x="40" y="40" width="1120" height="720" stroke="#D8CFC2" stroke-width="1.5"/>
+  <path d="M360 390 L440 390 L485 280 L545 430 L615 240 L680 390 L740 340 L790 390 L840 390" stroke="#7A2E3A" stroke-width="2.5" fill="none"/>
+  <line x1="340" y1="450" x2="860" y2="450" stroke="#D8CFC2" stroke-width="1.5"/>
+  <text x="600" y="515" text-anchor="middle" font-family="Georgia, serif" font-size="38" fill="#181817">MotionLight — IoT Monitoring Dashboard</text>
+  <text x="600" y="565" text-anchor="middle" font-family="monospace" font-size="16" letter-spacing="2" fill="#7A2E3A">EDITABLE IMAGE PLACEHOLDER • DASHBOARD SCREENSHOT</text>
+  <text x="600" y="610" text-anchor="middle" font-family="monospace" font-size="14" fill="#5C5852">Path: public/images/projects/motionlight-placeholder.svg</text>
+</svg>

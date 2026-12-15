@@ -1,0 +1,139 @@
+﻿"use client";
+
+import { useEffect, useId, useRef, useState } from "react";
+import { getFeaturedProjects, getSupportingProjects } from "@/lib/projects";
+import type { ProjectItem } from "@/data/projects";
+import { ProjectImage } from "@/components/ui/ProjectImage";
+import { ProjectArticle } from "@/components/projects/ProjectArticle";
+import { Reveal } from "@/components/ui/Reveal";
+
+function StoryCard({
+  project,
+  onOpen,
+  index,
+}: {
+  project: ProjectItem;
+  onOpen: (project: ProjectItem) => void;
+  index: number;
+}) {
+  const reversed = index % 2 === 1;
+  return (
+    <article className="group grid gap-0 border-t border-ink/25 py-8 lg:grid-cols-12 lg:gap-8 lg:py-10">
+      <div className={`lg:col-span-7 ${reversed ? "lg:order-2" : ""}`}>
+        <button type="button" onClick={() => onOpen(project)} className="block w-full text-left" aria-label={`Open ${project.title} details`}>
+          <div className="editorial-frame overflow-hidden">
+            <ProjectImage src={project.coverImage} alt={`${project.title} cover`} className="aspect-[16/10] w-full bw-image" />
+          </div>
+        </button>
+      </div>
+      <div className={`lg:col-span-5 ${reversed ? "lg:order-1" : ""}`}>
+        <div className="flex h-full flex-col justify-center">
+          <p className="kicker text-ink-soft">{String(index + 1).padStart(2, "0")} / {project.category}</p>
+          <h3 className="mt-3 font-display text-5xl leading-[0.9] tracking-[-0.03em] uppercase md:text-6xl">{project.title}</h3>
+          <p className="mt-5 font-serif text-xl leading-relaxed text-ink-soft">{project.shortDescription}</p>
+          <p className="mt-4 text-sm leading-7 text-ink-soft">{project.status}</p>
+          <ul className="mt-5 flex flex-wrap gap-x-4 gap-y-2">
+            {project.technologies.slice(0, 4).map((tech) => (
+              <li key={tech} className="kicker border-b border-ink/25 pb-1 text-ink-soft">
+                {tech}
+              </li>
+            ))}
+          </ul>
+          <div className="mt-7 flex flex-wrap gap-4">
+            <button
+              type="button"
+              className="lift-btn min-h-11 border border-ink bg-ink px-5 py-3 text-[0.66rem] font-semibold tracking-[0.2em] text-paper uppercase"
+              onClick={() => onOpen(project)}
+            >
+              Open story
+            </button>
+            <a
+              className="lift-btn inline-flex min-h-11 items-center border border-ink px-5 py-3 text-[0.66rem] font-semibold tracking-[0.2em] uppercase"
+              href={`/projects/${project.slug}`}
+            >
+              Full page
+            </a>
+          </div>
+        </div>
+      </div>
+    </article>
+  );
+}
+
+export function Projects() {
+  const featured = getFeaturedProjects();
+  const supporting = getSupportingProjects();
+  const [open, setOpen] = useState<ProjectItem | null>(null);
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const titleId = useId();
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+    if (open && !dialog.open) dialog.showModal();
+    if (!open && dialog.open) dialog.close();
+  }, [open]);
+
+  return (
+    <section id="projects" className="section-block border-b border-ink/30" aria-labelledby="projects-title">
+      <div className="mx-auto max-w-6xl px-4">
+        <Reveal>
+          <div className="grid gap-6 border-b border-ink pb-6 lg:grid-cols-12 lg:items-end">
+            <div className="lg:col-span-8">
+              <p className="page-mark">04 / Selected stories</p>
+              <h2 id="projects-title" className="mega mt-4 text-6xl md:text-8xl">
+                Project
+                <span className="block font-serif italic normal-case tracking-normal text-[0.42em] leading-tight text-ink-soft">editorials</span>
+              </h2>
+            </div>
+            <p className="max-w-sm text-sm leading-7 text-ink-soft lg:col-span-4">
+              Academic work and practicum labs. Every project here is based on real files, coursework, or documented contributions. New active entries can be added from the project data file.
+            </p>
+          </div>
+        </Reveal>
+
+        <div className="mt-2">
+          {featured.map((project, i) => (
+            <Reveal key={project.id} delay={i * 0.06} y={24}>
+              <StoryCard project={project} index={i} onOpen={setOpen} />
+            </Reveal>
+          ))}
+        </div>
+
+        {supporting.length > 0 ? (
+          <div className="mt-10 border-t border-ink pt-8">
+            <p className="kicker text-ink-soft">Also in this issue</p>
+            <ul className="mt-6 grid gap-6 md:grid-cols-2">
+              {supporting.map((project, i) => (
+                <Reveal key={project.id} delay={i * 0.06} y={18}>
+                  <li className="border border-ink/20 p-5 hover-lift">
+                    <p className="kicker text-ink-soft">{project.category}</p>
+                    <h3 className="mt-2 font-serif text-3xl">{project.title}</h3>
+                    <p className="mt-3 text-sm leading-7 text-ink-soft">{project.shortDescription}</p>
+                    <button type="button" className="mt-4 line-link min-h-11 text-[0.66rem] font-semibold tracking-[0.2em] uppercase" onClick={() => setOpen(project)}>
+                      Read notes
+                    </button>
+                  </li>
+                </Reveal>
+              ))}
+            </ul>
+          </div>
+        ) : null}
+      </div>
+
+      <dialog ref={dialogRef} className="project-dialog" aria-labelledby={titleId} onClose={() => setOpen(null)}>
+        {open ? (
+          <div className="max-h-[88vh] overflow-y-auto p-5 md:p-8">
+            <div className="mb-5 flex items-center justify-between gap-3 border-b border-ink/20 pb-4">
+              <p id={titleId} className="kicker text-ink-soft">Project story / {open.category}</p>
+              <button type="button" className="min-h-11 border border-ink px-4 text-[0.66rem] font-semibold tracking-[0.18em] uppercase" onClick={() => dialogRef.current?.close()}>
+                Close
+              </button>
+            </div>
+            <ProjectArticle project={open} />
+          </div>
+        ) : null}
+      </dialog>
+    </section>
+  );
+}

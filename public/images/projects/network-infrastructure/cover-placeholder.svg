@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-label="Placeholder for network infrastructure screenshots">
+  <rect width="1200" height="800" fill="#fbf6ea"/>
+  <rect x="80" y="80" width="1040" height="640" fill="none" stroke="#16130f" stroke-width="10" stroke-dasharray="18 12"/>
+  <text x="120" y="300" fill="#16130f" font-family="Georgia, serif" font-size="42">NETWORK INFRASTRUCTURE</text>
+  <text x="120" y="370" fill="#16130f" font-family="Arial, sans-serif" font-size="26">Add this project from src/data/projects.ts</text>
+  <text x="120" y="420" fill="#16130f" font-family="Arial, sans-serif" font-size="26">and place screenshots in this folder.</text>
+</svg>

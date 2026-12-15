@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-label="Placeholder for a CPU prediction chart">
+  <rect width="1200" height="800" fill="#f3e6cf"/>
+  <polyline fill="none" stroke="#9b1b30" stroke-width="8" points="80,620 200,540 320,580 440,400 560,460 680,280 800,340 920,180 1100,220"/>
+  <text x="80" y="120" fill="#16130f" font-family="Georgia, serif" font-size="42">CPU PREDICTION</text>
+  <text x="80" y="180" fill="#16130f" font-family="Arial, sans-serif" font-size="24">Replace with a notebook chart if you want one.</text>
+</svg>

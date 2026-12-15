@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-label="Placeholder for a MotionLight dashboard screenshot">
+  <rect width="1200" height="800" fill="#16130f"/>
+  <rect x="60" y="60" width="1080" height="680" fill="#f3e6cf"/>
+  <rect x="100" y="110" width="220" height="580" fill="#1e4d8c"/>
+  <rect x="360" y="110" width="740" height="160" fill="#f3c534"/>
+  <rect x="360" y="300" width="350" height="390" fill="#f0b7c3"/>
+  <rect x="740" y="300" width="360" height="390" fill="#9b1b30"/>
+  <text x="390" y="200" fill="#16130f" font-family="Georgia, serif" font-size="36">MOTIONLIGHT</text>
+  <text x="390" y="250" fill="#16130f" font-family="Arial, sans-serif" font-size="20">Replace with a dashboard screenshot</text>
+</svg>

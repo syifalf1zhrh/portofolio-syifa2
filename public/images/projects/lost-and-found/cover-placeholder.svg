@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-label="Placeholder for a Lost and Found screenshot">
+  <rect width="1200" height="800" fill="#fbf6ea"/>
+  <rect x="70" y="70" width="500" height="660" fill="#1e4d8c"/>
+  <rect x="620" y="70" width="510" height="300" fill="#f3c534"/>
+  <rect x="620" y="410" width="510" height="320" fill="#9b1b30"/>
+  <text x="110" y="180" fill="#fbf6ea" font-family="Georgia, serif" font-size="42">LOST &amp; FOUND</text>
+  <text x="110" y="250" fill="#fbf6ea" font-family="Arial, sans-serif" font-size="24">Screenshot placeholder</text>
+  <text x="660" y="180" fill="#16130f" font-family="Arial, sans-serif" font-size="28">Drop images in</text>
+  <text x="660" y="230" fill="#16130f" font-family="Arial, sans-serif" font-size="22">lost-and-found/</text>
+</svg>

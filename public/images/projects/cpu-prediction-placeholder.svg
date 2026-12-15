@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" fill="none">
+  <rect width="1200" height="800" fill="#EFEAE1"/>
+  <rect x="40" y="40" width="1120" height="720" stroke="#D8CFC2" stroke-width="1.5"/>
+  <rect x="380" y="220" width="440" height="190" stroke="#D8CFC2" stroke-width="1.5"/>
+  <path d="M400 370 Q470 300 530 330 T660 270 T800 310" stroke="#181817" stroke-width="2" fill="none"/>
+  <path d="M400 365 Q470 315 530 340 T660 280 T800 300" stroke="#7A2E3A" stroke-width="2" stroke-dasharray="6 4" fill="none"/>
+  <text x="600" y="495" text-anchor="middle" font-family="Georgia, serif" font-size="38" fill="#181817">CPU Usage Prediction — AI Coursework PoC</text>
+  <text x="600" y="545" text-anchor="middle" font-family="monospace" font-size="16" letter-spacing="2" fill="#7A2E3A">EDITABLE IMAGE PLACEHOLDER • NOTEBOOK EVALUATION PLOT</text>
+  <text x="600" y="590" text-anchor="middle" font-family="monospace" font-size="14" fill="#5C5852">Path: public/images/projects/cpu-prediction-placeholder.svg</text>
+</svg>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-label="Placeholder for a Smart Farm photograph">
+  <rect width="1200" height="800" fill="#f3e6cf"/>
+  <circle cx="980" cy="140" r="180" fill="#9b1b30"/>
+  <circle cx="180" cy="640" r="220" fill="#1e4d8c"/>
+  <rect x="80" y="90" width="1040" height="620" fill="none" stroke="#16130f" stroke-width="8"/>
+  <g fill="#16130f" font-family="Georgia, serif">
+    <text x="120" y="220" font-size="42">SMART FARM CABAI</text>
+    <text x="120" y="290" font-size="28">Replace this frame with a photo</text>
+    <text x="120" y="340" font-size="28">from the project video or hardware.</text>
+  </g>
+  <text x="120" y="640" fill="#fbf6ea" font-family="Arial, sans-serif" font-size="22">public/images/projects/smart-farm/</text>
+</svg>
