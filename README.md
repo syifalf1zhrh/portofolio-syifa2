@@ -79,16 +79,21 @@ The CMS script is served locally from `public/admin/decap-cms.js` (pinned to Dec
 
 ### One-time setup
 
+GitHub does not support browser-only implicit OAuth, so this site includes its own small OAuth broker at `/auth` and `/callback`. The client secret stays on the server.
+
 1. In GitHub, go to **Settings → Developer settings → OAuth Apps → New OAuth App**.
 2. Fill in:
    - Application name: `Syifa Portfolio CMS`
    - Homepage URL: your deployed Vercel URL, e.g. `https://portofolio-syifa2.vercel.app`
-   - Authorization callback URL: `https://your-domain.vercel.app/admin`
-3. Copy the **Client ID**. The client secret is not needed for the implicit auth flow used here.
-4. Open `https://your-domain.vercel.app/admin/`. On first visit, paste the Client ID into the setup box and save it. It is stored only in that browser.
-5. Sign in with GitHub and start editing. No Vercel environment variable or redeploy is required for the Client ID.
+   - Authorization callback URL: `https://your-domain.vercel.app/callback`
+3. Generate a **client secret** and copy both the Client ID and the secret.
+4. In Vercel → your project → **Settings → Environment Variables**, add:
+   - `GITHUB_CLIENT_ID` = the Client ID
+   - `GITHUB_CLIENT_SECRET` = the client secret
+5. Redeploy the site so the variables are available to the server.
+6. Open `https://your-domain.vercel.app/admin/` and sign in with GitHub.
 
-`NEXT_PUBLIC_GITHUB_CLIENT_ID` in `.env.example` is optional if you want to pre-fill the setup box at build time. For local CMS testing, create another OAuth App with callback `http://localhost:3000/admin`.
+For local testing, create another OAuth App with callback `http://localhost:3000/callback` and put the same variables in `.env.local`.
 
 ### What you can edit in the CMS
 

@@ -1,19 +1,20 @@
 "use client";
 
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useState } from "react";
 
-const ENV_CLIENT_ID = process.env.NEXT_PUBLIC_GITHUB_CLIENT_ID || "";
-const LOCAL_KEY = "syifa_cms_github_client_id";
 const REPO = "syifalf1zhrh/portofolio-syifa2";
 
-function getConfig(origin: string, clientId: string) {
+function getConfig(origin: string) {
   return {
+    load_config_file: false,
     backend: {
       name: "github",
       repo: REPO,
       branch: "main",
-      auth_type: "implicit",
-      app_id: clientId,
+      base_url: origin,
+      auth_endpoint: "auth",
+      site_domain: new URL(origin).hostname,
+      site_id: new URL(origin).hostname,
       commit_messages: {
         create: "CMS: create {{collection}} {{slug}}",
         update: "CMS: update {{collection}} {{slug}}",
@@ -379,22 +380,10 @@ function getConfig(origin: string, clientId: string) {
 }
 
 export default function AdminPage() {
-  const [clientId, setClientId] = useState(ENV_CLIENT_ID);
-  const [input, setInput] = useState(ENV_CLIENT_ID);
-  const [hydrated, setHydrated] = useState(false);
   const [editorReady, setEditorReady] = useState(false);
 
   useEffect(() => {
-    const saved = window.localStorage.getItem(LOCAL_KEY);
-    if (saved) {
-      setClientId(saved);
-      setInput(saved);
-    }
-    setHydrated(true);
-  }, []);
-
-  useEffect(() => {
-    if (!hydrated || !clientId || editorReady) return;
+    if (editorReady) return;
 
     if (document.getElementById("nc-root")) {
       setEditorReady(true);
@@ -410,17 +399,15 @@ export default function AdminPage() {
 
     observer.observe(document.body, { childList: true, subtree: true });
     return () => observer.disconnect();
-  }, [clientId, editorReady, hydrated]);
+  }, [editorReady]);
 
   useEffect(() => {
-    if (!hydrated || !clientId) return;
-
     (window as unknown as { CMS_MANUAL_INIT?: boolean }).CMS_MANUAL_INIT = true;
 
     const init = () => {
       const cms = (window as unknown as { CMS?: { init: (options: { config: unknown }) => void } }).CMS;
       if (!cms) return;
-      cms.init({ config: getConfig(window.location.origin, clientId) });
+      cms.init({ config: getConfig(window.location.origin) });
     };
 
     const existing = document.querySelector<HTMLScriptElement>("script[data-decap-cms]");
@@ -444,66 +431,9 @@ export default function AdminPage() {
       document.body.appendChild(fallback);
     };
     document.body.appendChild(script);
-  }, [clientId, hydrated]);
+  }, []);
 
-  const saveClientId = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    const value = input.trim();
-    if (!value) return;
-    window.localStorage.setItem(LOCAL_KEY, value);
-    setClientId(value);
-  };
-
-  if (!hydrated) {
-    return (
-      <main className="min-h-screen bg-paper px-4 py-12">
-        <div className="mx-auto max-w-3xl border border-ink p-8">
-          <p className="kicker text-ink-soft">Content manager</p>
-          <h1 className="mt-4 font-display text-4xl uppercase tracking-[-0.03em]">Loading…</h1>
-        </div>
-      </main>
-    );
-  }
-
-  if (!clientId) {
-    const callback = typeof window === "undefined" ? "/admin" : `${window.location.origin}/admin`;
-    return (
-      <main className="min-h-screen bg-paper px-4 py-12">
-        <div className="mx-auto max-w-3xl border border-ink p-8">
-          <p className="kicker text-ink-soft">One-time CMS setup</p>
-          <h1 className="mt-4 font-display text-5xl uppercase tracking-[-0.03em]">Connect the editor</h1>
-          <ol className="mt-6 list-decimal space-y-3 pl-5 text-sm leading-7 text-ink-soft">
-            <li>
-              Open GitHub → Settings → Developer settings → <strong>OAuth Apps</strong> → New OAuth App.
-            </li>
-            <li>
-              Set Authorization callback URL to <code className="border border-ink/30 px-1">{callback}</code>.
-            </li>
-            <li>Copy the Client ID (not the secret) and paste it below.</li>
-          </ol>
-          <form onSubmit={saveClientId} className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <input
-              type="text"
-              value={input}
-              onChange={(event) => setInput(event.target.value)}
-              placeholder="GitHub OAuth Client ID"
-              aria-label="GitHub OAuth Client ID"
-              className="min-h-11 flex-1 border border-ink bg-transparent px-4 text-sm"
-            />
-            <button
-              type="submit"
-              className="min-h-11 border border-ink bg-ink px-6 text-[0.68rem] font-semibold tracking-[0.2em] text-paper uppercase"
-            >
-              Save & continue
-            </button>
-          </form>
-          <p className="mt-5 text-xs leading-6 text-ink-soft">
-            The Client ID is public and is stored only in this browser. You can replace it anytime by clearing this site’s local storage.
-          </p>
-        </div>
-      </main>
-    );
-  }
+  const callback = typeof window === "undefined" ? "/callback" : `${window.location.origin}/callback`;
 
   return (
     <main className="min-h-screen bg-paper" style={editorReady ? { display: "none" } : undefined}>
@@ -511,6 +441,10 @@ export default function AdminPage() {
         <p className="kicker text-ink-soft">Content manager</p>
         <h1 className="mt-2 font-display text-4xl uppercase tracking-[-0.03em]">Loading editor…
         </h1>
+        <p className="mt-4 max-w-2xl text-sm leading-7 text-ink-soft">
+          Signing in uses the GitHub OAuth App connected to this site. Its callback URL must be exactly{" "}
+          <code className="border border-ink/30 px-1">{callback}</code>.
+        </p>
       </div>
     </main>
   );
