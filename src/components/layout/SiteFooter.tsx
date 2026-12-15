@@ -21,6 +21,11 @@ export function SiteFooter() {
                 </a>
               </li>
             ))}
+            <li>
+              <a className="kicker text-paper line-link hover:text-paper" href="/admin/">
+                Edit content
+              </a>
+            </li>
           </ul>
           <p className="mt-6 font-note text-4xl text-paper/80 md:text-right">Thank you for reading.</p>
         </div>

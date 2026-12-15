@@ -71,6 +71,40 @@ All personal/project content is centralized in `src/data/`:
 3. Framework preset: Next.js (auto-detected). Build command: `npm run build`.
 4. Deploy. Every push to `main` can auto-deploy.
 
+## Edit content with the CMS dashboard
+
+The site includes a Decap CMS editor at **`/admin/`**. It edits the JSON files in `src/data/content/` through GitHub, so you do not need to edit code manually. After you click Publish in the CMS, GitHub receives a commit and Vercel rebuilds the site automatically.
+
+### One-time setup
+
+1. In GitHub, go to **Settings → Developer settings → OAuth Apps → New OAuth App**.
+2. Fill in:
+   - Application name: `Syifa Portfolio CMS`
+   - Homepage URL: your deployed Vercel URL, e.g. `https://portofolio-syifa2.vercel.app`
+   - Authorization callback URL: `https://your-domain.vercel.app/admin`
+3. Copy the **Client ID**. The client secret is not needed for the implicit auth flow used here.
+4. Open `https://your-domain.vercel.app/admin/`. On first visit, paste the Client ID into the setup box and save it. It is stored only in that browser.
+5. Sign in with GitHub and start editing. No Vercel environment variable or redeploy is required for the Client ID.
+
+`NEXT_PUBLIC_GITHUB_CLIENT_ID` in `.env.example` is optional if you want to pre-fill the setup box at build time. For local CMS testing, create another OAuth App with callback `http://localhost:3000/admin`.
+
+### What you can edit in the CMS
+
+- Profile, bio, contact details, CV path, portrait image
+- Projects: add/edit/hide entries, upload cover and gallery images
+- Skills, certificates, languages
+- Activities/experience
+- Education
+- Interests and “Currently Exploring”
+- Navigation labels and issue details
+
+### Where the CMS writes
+
+- Content: `src/data/content/*.json`
+- Uploaded images: `public/images/cms/`, `public/images/profile/`, `public/images/projects/`
+
+The TypeScript files in `src/data/*.ts` are thin typed wrappers around those JSON files. Components still import from `@/data/...`, so no component changes are needed when content changes.
+
 ## Content integrity note
 
 Portfolio content is based on the actual CV and inspected project files in the workspace. No fake employment, metrics, certifications, or fabricated projects were added.
