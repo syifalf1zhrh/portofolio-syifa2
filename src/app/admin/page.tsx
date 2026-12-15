@@ -11,10 +11,7 @@ function getConfig(origin: string) {
       name: "github",
       repo: REPO,
       branch: "main",
-      base_url: origin,
-      auth_endpoint: "auth",
-      site_domain: new URL(origin).hostname,
-      site_id: new URL(origin).hostname,
+      auth_methods: ["token"],
       commit_messages: {
         create: "CMS: create {{collection}} {{slug}}",
         update: "CMS: update {{collection}} {{slug}}",
@@ -410,42 +407,43 @@ export default function AdminPage() {
       cms.init({ config: getConfig(window.location.origin) });
     };
 
-    const existing = document.querySelector<HTMLScriptElement>("script[data-decap-cms]");
+    const existing = document.querySelector<HTMLScriptElement>("script[data-cms-script]");
     if (existing) {
       init();
       return;
     }
 
     const script = document.createElement("script");
-    script.src = "/admin/decap-cms.js";
+    script.src = "/admin/sveltia-cms.js";
     script.async = true;
-    script.dataset.decapCms = "true";
+    script.dataset.cmsScript = "true";
     script.onload = init;
     script.onerror = () => {
       script.remove();
       const fallback = document.createElement("script");
-      fallback.src = "https://unpkg.com/decap-cms@3.19.0/dist/decap-cms.js";
+      fallback.src = "https://unpkg.com/@sveltia/cms@5.8.0/dist/sveltia-cms.js";
       fallback.async = true;
-      fallback.dataset.decapCms = "true";
+      fallback.dataset.cmsScript = "true";
       fallback.onload = init;
       document.body.appendChild(fallback);
     };
     document.body.appendChild(script);
   }, []);
 
-  const callback = typeof window === "undefined" ? "/callback" : `${window.location.origin}/callback`;
-
   return (
-    <main className="min-h-screen bg-paper" style={editorReady ? { display: "none" } : undefined}>
+    <>
+      <main className="min-h-screen bg-paper" style={editorReady ? { display: "none" } : undefined}>
       <div className="mx-auto max-w-6xl px-4 py-10">
         <p className="kicker text-ink-soft">Content manager</p>
         <h1 className="mt-2 font-display text-4xl uppercase tracking-[-0.03em]">Loading editor…
         </h1>
         <p className="mt-4 max-w-2xl text-sm leading-7 text-ink-soft">
-          Signing in uses the GitHub OAuth App connected to this site. Its callback URL must be exactly{" "}
-          <code className="border border-ink/30 px-1">{callback}</code>.
+          Sign in with Token using a GitHub personal access token. No OAuth app or Vercel environment variable is
+          needed.
         </p>
       </div>
-    </main>
+      </main>
+      <div id="nc-root" />
+    </>
   );
 }

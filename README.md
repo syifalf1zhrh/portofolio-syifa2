@@ -73,27 +73,22 @@ All personal/project content is centralized in `src/data/`:
 
 ## Edit content with the CMS dashboard
 
-The site includes a Decap CMS editor at **`/admin/`**. It edits the JSON files in `src/data/content/` through GitHub, so you do not need to edit code manually. After you click Publish in the CMS, GitHub receives a commit and Vercel rebuilds the site automatically.
+The site includes a **Sveltia CMS** editor at **`/admin/`** (the maintained successor to Decap CMS). It edits the JSON files in `src/data/content/` through GitHub, so you do not need to edit code manually. After you click Publish in the CMS, GitHub receives a commit and Vercel rebuilds the site automatically.
 
-The CMS script is served locally from `public/admin/decap-cms.js` (pinned to Decap CMS 3.19.0) so the editor does not depend on a slow third-party CDN.
+The CMS script is served locally from `public/admin/sveltia-cms.js` (pinned to Sveltia CMS 5.8.0), with a CDN fallback.
 
 ### One-time setup
 
-GitHub does not support browser-only implicit OAuth, so this site includes its own small OAuth broker at `/auth` and `/callback`. The client secret stays on the server.
+1. Open `https://github.com/settings/tokens` and create a token:
+   - **Fine-grained token**: choose resource owner `syifalf1zhrh`, repository `portofolio-syifa2`, and grant **Contents: Read and write**. Metadata is added automatically.
+   - Classic token alternative: select the **`repo`** scope.
+2. Copy the token immediately; GitHub shows it only once.
+3. Open `https://portofolio-syifa2.vercel.app/admin/`.
+4. Click **Sign in with Token**, then paste the token when the dialog asks for it.
 
-1. In GitHub, go to **Settings → Developer settings → OAuth Apps → New OAuth App**.
-2. Fill in:
-   - Application name: `Syifa Portfolio CMS`
-   - Homepage URL: your deployed Vercel URL, e.g. `https://portofolio-syifa2.vercel.app`
-   - Authorization callback URL: `https://your-domain.vercel.app/callback`
-3. Generate a **client secret** and copy both the Client ID and the secret.
-4. In Vercel → your project → **Settings → Environment Variables**, add:
-   - `GITHUB_CLIENT_ID` = the Client ID
-   - `GITHUB_CLIENT_SECRET` = the client secret
-5. Redeploy the site so the variables are available to the server.
-6. Open `https://your-domain.vercel.app/admin/` and sign in with GitHub.
+The token is stored only in your browser. **No GitHub OAuth App, client secret, callback URL, or Vercel environment variable is required.** You can sign out from the CMS at any time.
 
-For local testing, create another OAuth App with callback `http://localhost:3000/callback` and put the same variables in `.env.local`.
+For local testing, run `npm run dev` and open `http://localhost:3000/admin/`. The same token works if it has access to the repository.
 
 ### What you can edit in the CMS
 
