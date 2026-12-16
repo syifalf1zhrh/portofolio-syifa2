@@ -58,7 +58,7 @@ body > * { position: relative; z-index: 1; }
 .group:hover img, .group:hover .bw-image { filter: grayscale(0%) contrast(1.02); transform: scale(1.015); }
 .bw-image:hover { filter: grayscale(0%) contrast(1.02); }
 
-.section-block { padding: 5.5rem 0; }
+.section-block { padding: 3.25rem 0; }
 .page-mark { font-size:.66rem; font-weight:600; letter-spacing:.24em; text-transform:uppercase; color: var(--color-ink-soft); display:flex; align-items:center; gap:1rem; }
 .page-mark::after { content:""; height:1px; background:var(--color-ink); flex:1; max-width:140px; }
 
@@ -98,6 +98,10 @@ body > * { position: relative; z-index: 1; }
 .illustration svg, .illustration img { display:block; }
 .illustration { transform: translateY(4px) rotate(-2deg); transition: transform .9s cubic-bezier(.22,1,.36,1), opacity .6s ease; }
 .illustration:hover { transform: translateY(0) rotate(0deg); opacity:1 !important; }
+.illustration-doodle { width: clamp(64px, 9vw, 108px); }
+.illustration--sleeping { transform: translateY(0) rotate(1deg); }
+.illustration--sleeping:hover { transform: translateY(-3px) rotate(0deg); }
+@media (max-width: 768px) { .section-block { padding: 2.75rem 0; } }
 
 /* Cover opening (magazine cover flip) */
 .mag-cover {

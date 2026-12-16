@@ -1,41 +1,50 @@
 import { educationList } from "@/data/education";
 import { Reveal } from "@/components/ui/Reveal";
 import { DrawRule } from "@/components/ui/DrawRule";
+import { Illustration } from "@/components/ui/Illustration";
 
 export function Education() {
   return (
     <section id="education" className="section-block border-b border-ink/30 bg-[#ece8e1]" aria-labelledby="education-title">
       <div className="mx-auto max-w-6xl px-4">
-        <div className="grid gap-8 lg:grid-cols-12">
-          <Reveal className="lg:col-span-4">
+        <div className="grid gap-6 lg:grid-cols-12 lg:items-start lg:gap-10">
+          <Reveal className="min-w-0 lg:col-span-5">
             <p className="page-mark">06 / Campus column</p>
-            <h2 id="education-title" className="mega mt-4 text-6xl md:text-7xl">Education</h2>
-            <DrawRule className="mt-6 max-w-[140px] bg-ink/35" delay={0.1} />
-            <p className="mt-6 font-serif text-2xl leading-snug text-ink-soft">
+            <div className="mt-4 flex items-start justify-between gap-4">
+              <h2
+                id="education-title"
+                className="mega max-w-[9ch] text-5xl leading-[0.92] md:text-6xl lg:text-5xl xl:text-6xl"
+              >
+                Education
+              </h2>
+              <Illustration name="books" className="hidden w-20 shrink-0 opacity-70 sm:block md:w-24" />
+            </div>
+            <DrawRule className="mt-5 max-w-[130px] bg-ink/35" delay={0.1} />
+            <p className="mt-5 font-serif text-xl leading-snug text-ink-soft md:text-2xl">
               The academic foundation behind the labs, projects, and technical habits.
             </p>
           </Reveal>
-          <div className="lg:col-span-8">
-            <ol className="space-y-6">
+          <div className="min-w-0 lg:col-span-7">
+            <ol className="space-y-4">
               {educationList.map((item, i) => (
                 <Reveal key={item.id} delay={i * 0.08} y={18}>
-                  <li className="border border-ink bg-paper/60 p-6 md:p-8">
-                    <div className="grid gap-5 md:grid-cols-12">
-                      <div className="md:col-span-4">
+                  <li className="border border-ink bg-paper/60 p-5 md:p-6">
+                    <div className="grid gap-4 md:grid-cols-12 md:gap-6">
+                      <div className="min-w-0 md:col-span-5">
                         <p className="kicker text-ink-soft">{item.period}</p>
-                        <h3 className="mt-3 font-serif text-3xl leading-tight">{item.institution}</h3>
-                        <p className="mt-2 text-sm text-ink-soft">{item.location}</p>
+                        <h3 className="mt-2 font-serif text-2xl leading-tight md:text-3xl">{item.institution}</h3>
+                        <p className="mt-1 text-sm text-ink-soft">{item.location}</p>
                       </div>
-                      <div className="md:col-span-8 md:border-l md:border-ink/15 md:pl-6">
-                        <p className="font-display text-2xl uppercase tracking-[-0.02em]">{item.program}</p>
-                        <p className="mt-2 text-sm leading-7 text-ink-soft">{item.degreeDescription}</p>
+                      <div className="min-w-0 md:col-span-7 md:border-l md:border-ink/15 md:pl-6">
+                        <p className="font-display text-xl uppercase tracking-[-0.02em] md:text-2xl">{item.program}</p>
+                        <p className="mt-2 text-sm leading-6 text-ink-soft">{item.degreeDescription}</p>
                         {item.localProgramName ? (
-                          <p className="mt-3 font-note text-3xl text-ink-soft">{item.localProgramName}</p>
+                          <p className="mt-2 font-note text-2xl text-ink-soft md:text-3xl">{item.localProgramName}</p>
                         ) : null}
-                        <ul className="mt-4 space-y-2 text-sm leading-7 text-ink-soft">
+                        <ul className="mt-3 space-y-1.5 text-sm leading-6 text-ink-soft">
                           {item.notes.map((note) => (
                             <li key={note} className="flex gap-3">
-                              <span className="mt-[0.7rem] h-px w-4 shrink-0 bg-ink/50" aria-hidden="true" />
+                              <span className="mt-[0.65rem] h-px w-4 shrink-0 bg-ink/50" aria-hidden="true" />
                               <span>{note}</span>
                             </li>
                           ))}

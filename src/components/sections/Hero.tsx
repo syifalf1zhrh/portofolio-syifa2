@@ -3,42 +3,46 @@ import { issue } from "@/data/navigation";
 import { ProjectImage } from "@/components/ui/ProjectImage";
 import { Reveal } from "@/components/ui/Reveal";
 import { DrawRule } from "@/components/ui/DrawRule";
+import { Illustration } from "@/components/ui/Illustration";
 
 export function Hero() {
   return (
     <section id="cover" className="section-block overflow-hidden border-b border-ink/30 pt-10 md:pt-14" aria-labelledby="cover-title">
       <div className="mx-auto max-w-6xl px-4">
         <Reveal y={14}>
-          <div className="flex items-end justify-between gap-4 pb-4">
+          <div className="flex items-end justify-between gap-4 pb-3">
             <div>
               <p className="kicker text-ink-soft">{issue.magazine} / Personal Portfolio</p>
-              <p className="mt-2 font-serif text-lg italic text-ink-soft">A black-and-white editorial issue by {profile.name}</p>
+              <p className="mt-1 font-serif text-lg italic text-ink-soft">A black-and-white editorial issue by {profile.name}</p>
             </div>
-            <div className="hidden text-right md:block">
-              <p className="kicker text-ink-soft">Vol. {issue.number}</p>
-              <p className="kicker mt-1 text-ink-soft">{issue.place} / 2026</p>
+            <div className="hidden items-center gap-3 md:flex">
+              <Illustration name="clock" className="w-12 opacity-70" />
+              <div className="text-right">
+                <p className="kicker text-ink-soft">Vol. {issue.number}</p>
+                <p className="kicker mt-1 text-ink-soft">{issue.place} / 2026</p>
+              </div>
             </div>
           </div>
         </Reveal>
         <DrawRule className="bg-ink" />
 
-        <div className="grid gap-8 pt-8 lg:grid-cols-12 lg:items-end">
+        <div className="grid gap-6 pt-6 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
             <Reveal delay={0.05} y={24}>
               <p className="kicker text-ink-soft">The internship issue</p>
             </Reveal>
             <Reveal delay={0.1} y={40} blur>
-              <h1 id="cover-title" className="mega mt-4 text-[17vw] sm:text-8xl lg:text-[8.5rem]">
+              <h1 id="cover-title" className="mega mt-3 text-[15vw] sm:text-7xl lg:text-[7rem]">
                 Syifa
                 <span className="block font-note text-[0.52em] normal-case tracking-normal leading-[0.9] text-ink-soft">Alfi</span>
                 Zahrah
               </h1>
             </Reveal>
             <Reveal delay={0.2} y={18}>
-              <div className="mt-8 grid gap-6 border-t border-ink/30 pt-6 md:grid-cols-[1fr_auto] md:items-end">
+              <div className="mt-6 grid gap-5 border-t border-ink/30 pt-5 md:grid-cols-[1fr_auto] md:items-end">
                 <div>
-                  <p className="max-w-xl font-serif text-2xl leading-snug md:text-3xl">{profile.headline}</p>
-                  <p className="mt-4 max-w-xl text-sm leading-7 text-ink-soft md:text-base">{profile.introduction}</p>
+                  <p className="max-w-xl font-serif text-xl leading-snug md:text-2xl">{profile.headline}</p>
+                  <p className="mt-3 max-w-xl text-sm leading-6 text-ink-soft">{profile.introduction}</p>
                 </div>
                 <div className="flex flex-col gap-3 md:items-start">
                   <a
@@ -67,7 +71,7 @@ export function Hero() {
                   <ProjectImage
                     src={profile.heroImage}
                     alt={profile.heroImageAlt}
-                    className="aspect-[4/5] w-full bw-image"
+                    className="aspect-[5/6] w-full bw-image"
                     priority
                   />
                   <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/45 to-transparent p-5 text-paper">
@@ -88,7 +92,7 @@ export function Hero() {
         </div>
 
         <Reveal delay={0.28} y={10}>
-          <div className="mt-10 grid gap-4 border-t border-ink pt-5 md:grid-cols-4">
+          <div className="mt-7 grid gap-3 border-t border-ink pt-4 md:grid-cols-4">
             {[
               ["Focus", profile.careerDirection],
               ["Status", profile.availability],
@@ -104,7 +108,7 @@ export function Hero() {
         </Reveal>
       </div>
 
-      <div className="marquee mt-10" aria-hidden="true">
+      <div className="marquee mt-7" aria-hidden="true">
         <div className="marquee-track">
           {Array.from({ length: 10 }).map((_, i) => (
             <span key={i} className="marquee-item">
