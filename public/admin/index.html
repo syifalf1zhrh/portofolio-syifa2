@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Content Manager — Syifa Portfolio</title>
+    <style>
+      html, body { margin: 0; background: #111; color: #f4f1eb; font-family: system-ui, -apple-system, sans-serif; }
+      #boot { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; padding: 2rem; background: #111; z-index: 99999; }
+      #boot .inner { max-width: 32rem; }
+      #boot .kicker { font-size: 11px; letter-spacing: .24em; text-transform: uppercase; color: #b8b2a8; margin: 0 0 .5rem; }
+      #boot h1 { font-size: 2rem; margin: 0; font-weight: 600; letter-spacing: -.02em; }
+      #boot p { margin: 1rem 0 0; font-size: 14px; line-height: 1.7; color: #d8d2c8; }
+      #boot code { background: #222; padding: .1rem .35rem; }
+    </style>
+  </head>
+  <body>
+    <div id="boot">
+      <div class="inner">
+        <p class="kicker">Content manager</p>
+        <h1>Loading editor…</h1>
+        <p>Sign in with Token using a GitHub personal access token. No OAuth app or Vercel environment variable is needed.</p>
+      </div>
+    </div>
+    <script>
+      (function () {
+        var origin = window.location.origin;
+        var REPO = "syifalf1zhrh/portofolio-syifa2";
+
+        window.CMS_MANUAL_INIT = true;
+
+        var config = {
+          load_config_file: false,
+          backend: {
+            name: "github",
+            repo: REPO,
+            branch: "main",
+            auth_methods: ["token"],
+            commit_messages: {
+              create: "CMS: create {{collection}} {{slug}}",
+              update: "CMS: update {{collection}} {{slug}}",
+              delete: "CMS: delete {{collection}} {{slug}}",
+              uploadMedia: "CMS: upload {{path}}",
+              deleteMedia: "CMS: delete {{path}}"
+            }
+          },
+          site_url: origin,
+          display_url: origin,
+          media_folder: "public/images/cms",
+          public_folder: "/images/cms",
+          collections: [
+            {
+              name: "profile",
+              label: "Profile & Contact",
+              files: [
+                {
+                  name: "profile",
+                  label: "Profile, bio & contact",
+                  file: "src/data/content/profile.json",
+                  fields: [
+                    { label: "Name", name: "name", widget: "string" },
+                    { label: "Monogram", name: "monogram", widget: "string" },
+                    { label: "Headline", name: "headline", widget: "text" },
+                    { label: "Introduction", name: "introduction", widget: "text" },
+                    { label: "Academic background", name: "academicBackground", widget: "text" },
+                    { label: "Career direction", name: "careerDirection", widget: "string" },
+                    { label: "Interest statement", name: "interestStatement", widget: "text" },
+                    {
+                      label: "About paragraphs",
+                      name: "aboutParagraphs",
+                      widget: "list",
+                      field: { label: "Paragraph", name: "paragraph", widget: "text" }
+                    },
+                    { label: "Email", name: "email", widget: "string" },
+                    { label: "Phone", name: "phone", widget: "string" },
+                    { label: "Location", name: "location", widget: "string" },
+                    { label: "LinkedIn URL", name: "linkedinUrl", widget: "string" },
+                    { label: "LinkedIn label", name: "linkedinLabel", widget: "string" },
+                    { label: "GitHub URL (optional)", name: "githubUrl", widget: "string", required: false },
+                    { label: "GitHub label (optional)", name: "githubLabel", widget: "string", required: false },
+                    { label: "CV file path", name: "cvPath", widget: "string" },
+                    { label: "CV file name", name: "cvFileName", widget: "string" },
+                    {
+                      label: "Portrait image",
+                      name: "portraitImage",
+                      widget: "image",
+                      media_folder: "public/images/profile",
+                      public_folder: "/images/profile"
+                    },
+                    { label: "Portrait alt text", name: "portraitAlt", widget: "text" },
+                    {
+                      label: "Homepage cover photo",
+                      name: "heroImage",
+                      widget: "image",
+                      media_folder: "public/images/profile",
+                      public_folder: "/images/profile"
+                    },
+                    { label: "Homepage cover alt text", name: "heroImageAlt", widget: "text" },
+                    { label: "Homepage cover caption", name: "heroCaption", widget: "string" },
+                    { label: "Availability", name: "availability", widget: "string" }
+                  ]
+                }
+              ]
+            },
+            {
+              name: "projects",
+              label: "Projects",
+              files: [
+                {
+                  name: "projects",
+                  label: "All projects",
+                  file: "src/data/content/projects.json",
+                  fields: [
+                    {
+                      label: "Projects",
+                      name: "projects",
+                      widget: "list",
+                      fields: [
+                        { label: "ID", name: "id", widget: "string" },
+                        { label: "Title", name: "title", widget: "string" },
+                        { label: "Slug (URL)", name: "slug", widget: "string" },
+                        { label: "Short description", name: "shortDescription", widget: "text" },
+                        { label: "Full description", name: "fullDescription", widget: "text" },
+                        { label: "Purpose", name: "purpose", widget: "text" },
+                        { label: "Category", name: "category", widget: "string" },
+                        { label: "Period", name: "period", widget: "string" },
+                        {
+                          label: "Contribution",
+                          name: "contribution",
+                          widget: "list",
+                          field: { label: "Point", name: "point", widget: "text" }
+                        },
+                        {
+                          label: "Technologies",
+                          name: "technologies",
+                          widget: "list",
+                          field: { label: "Technology", name: "technology", widget: "string" }
+                        },
+                        { label: "Status", name: "status", widget: "text" },
+                        { label: "Featured on homepage", name: "featured", widget: "boolean", default: false },
+                        { label: "Active / visible", name: "active", widget: "boolean", default: true },
+                        {
+                          label: "Presentation",
+                          name: "presentation",
+                          widget: "select",
+                          options: ["", "poster", "comic", "spread"],
+                          default: "",
+                          required: false
+                        },
+                        {
+                          label: "Cover image",
+                          name: "coverImage",
+                          widget: "image",
+                          media_folder: "public/images/projects",
+                          public_folder: "/images/projects"
+                        },
+                        {
+                          label: "Gallery",
+                          name: "gallery",
+                          widget: "list",
+                          fields: [
+                            {
+                              label: "Image",
+                              name: "src",
+                              widget: "image",
+                              media_folder: "public/images/projects",
+                              public_folder: "/images/projects"
+                            },
+                            { label: "Alt text", name: "alt", widget: "text" },
+                            { label: "Caption", name: "caption", widget: "text", required: false }
+                          ]
+                        },
+                        { label: "GitHub URL (optional)", name: "githubUrl", widget: "string", required: false },
+                        { label: "Live/demo URL (optional)", name: "liveUrl", widget: "string", required: false },
+                        {
+                          label: "Other links (optional)",
+                          name: "links",
+                          widget: "list",
+                          required: false,
+                          fields: [
+                            { label: "Label", name: "label", widget: "string" },
+                            { label: "URL", name: "href", widget: "string" }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              name: "skills",
+              label: "Skills & Certificates",
+              files: [
+                {
+                  name: "skills",
+                  label: "Skills, certificates & languages",
+                  file: "src/data/content/skills.json",
+                  fields: [
+                    {
+                      label: "Skill groups",
+                      name: "skillGroups",
+                      widget: "list",
+                      fields: [
+                        { label: "ID", name: "id", widget: "string" },
+                        { label: "Category", name: "category", widget: "string" },
+                        { label: "Description", name: "description", widget: "text" },
+                        {
+                          label: "Items",
+                          name: "items",
+                          widget: "list",
+                          fields: [
+                            { label: "Name", name: "name", widget: "string" },
+                            {
+                              label: "Context",
+                              name: "context",
+                              widget: "select",
+                              options: ["Familiar with", "Academic experience", "Hands-on practice", "Currently learning"]
+                            },
+                            { label: "Note (optional)", name: "note", widget: "string", required: false }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      label: "Certifications",
+                      name: "certifications",
+                      widget: "list",
+                      fields: [
+                        { label: "Title", name: "title", widget: "string" },
+                        { label: "Issuer", name: "issuer", widget: "string" },
+                        { label: "Year", name: "year", widget: "string" },
+                        { label: "Group", name: "group", widget: "string" }
+                      ]
+                    },
+                    {
+                      label: "Languages",
+                      name: "languages",
+                      widget: "list",
+                      fields: [
+                        { label: "Language", name: "language", widget: "string" },
+                        { label: "Proficiency", name: "proficiency", widget: "string" },
+                        { label: "Note (optional)", name: "note", widget: "text", required: false }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              name: "experience",
+              label: "Activities",
+              files: [
+                {
+                  name: "experience",
+                  label: "Activities & experience",
+                  file: "src/data/content/experience.json",
+                  fields: [
+                    {
+                      label: "Experiences",
+                      name: "experiences",
+                      widget: "list",
+                      fields: [
+                        { label: "ID", name: "id", widget: "string" },
+                        { label: "Role", name: "role", widget: "string" },
+                        { label: "Organization", name: "organization", widget: "string" },
+                        { label: "Location", name: "location", widget: "string" },
+                        { label: "Period", name: "period", widget: "string" },
+                        { label: "Kind", name: "kind", widget: "select", options: ["Community", "Event", "Competition"] },
+                        { label: "Description", name: "description", widget: "text" },
+                        {
+                          label: "Activities",
+                          name: "activities",
+                          widget: "list",
+                          field: { label: "Activity", name: "activity", widget: "string" }
+                        },
+                        {
+                          label: "Transferable skills",
+                          name: "transferable",
+                          widget: "list",
+                          field: { label: "Skill", name: "skill", widget: "string" }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              name: "education",
+              label: "Education",
+              files: [
+                {
+                  name: "education",
+                  label: "Education entries",
+                  file: "src/data/content/education.json",
+                  fields: [
+                    {
+                      label: "Education",
+                      name: "educationList",
+                      widget: "list",
+                      fields: [
+                        { label: "ID", name: "id", widget: "string" },
+                        { label: "Institution", name: "institution", widget: "string" },
+                        { label: "Program", name: "program", widget: "string" },
+                        { label: "Degree description", name: "degreeDescription", widget: "text" },
+                        { label: "Local program name (optional)", name: "localProgramName", widget: "string", required: false },
+                        { label: "Location", name: "location", widget: "string" },
+                        { label: "Period", name: "period", widget: "string" },
+                        {
+                          label: "Notes",
+                          name: "notes",
+                          widget: "list",
+                          field: { label: "Note", name: "note", widget: "text" }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              name: "interests",
+              label: "Interests",
+              files: [
+                {
+                  name: "interests",
+                  label: "Technical interests & currently exploring",
+                  file: "src/data/content/interests.json",
+                  fields: [
+                    {
+                      label: "Technical interests",
+                      name: "technicalInterests",
+                      widget: "list",
+                      fields: [
+                        { label: "ID", name: "id", widget: "string" },
+                        { label: "Number", name: "number", widget: "string" },
+                        { label: "Title", name: "title", widget: "string" },
+                        {
+                          label: "Level",
+                          name: "level",
+                          widget: "select",
+                          options: ["Hands-on practice", "Academic exposure", "Learning interest"]
+                        },
+                        { label: "Summary", name: "summary", widget: "text" },
+                        { label: "Evidence", name: "evidence", widget: "text" }
+                      ]
+                    },
+                    {
+                      label: "Currently exploring",
+                      name: "currentlyExploring",
+                      widget: "list",
+                      fields: [
+                        { label: "ID", name: "id", widget: "string" },
+                        { label: "Title", name: "title", widget: "string" },
+                        { label: "Label", name: "label", widget: "string" },
+                        { label: "Note", name: "note", widget: "text" }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              name: "navigation",
+              label: "Site Navigation",
+              files: [
+                {
+                  name: "navigation",
+                  label: "Nav links & issue details",
+                  file: "src/data/content/navigation.json",
+                  fields: [
+                    {
+                      label: "Navigation links",
+                      name: "navigation",
+                      widget: "list",
+                      fields: [
+                        { label: "ID", name: "id", widget: "string" },
+                        { label: "Label", name: "label", widget: "string" },
+                        { label: "Link", name: "href", widget: "string" }
+                      ]
+                    },
+                    {
+                      label: "Issue details",
+                      name: "issue",
+                      widget: "object",
+                      fields: [
+                        { label: "Magazine name", name: "magazine", widget: "string" },
+                        { label: "Issue number", name: "number", widget: "string" },
+                        { label: "Kicker", name: "kicker", widget: "string" },
+                        { label: "Place", name: "place", widget: "string" }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        };
+
+        function boot() {
+          var bootEl = document.getElementById("boot");
+          var hideBoot = function () {
+            if (bootEl) bootEl.style.display = "none";
+          };
+
+          var start = function () {
+            try {
+              if (!window.CMS) throw new Error("CMS script did not load");
+              window.CMS.init({ config: config });
+
+              // Hide the boot overlay once the CMS renders its own UI.
+              var ready = function () {
+                return document.querySelector("#nc-root .sui, #nc-root > * , body > .sui");
+              };
+              if (ready()) { hideBoot(); return; }
+              var obs = new MutationObserver(function () {
+                if (ready()) { hideBoot(); obs.disconnect(); }
+              });
+              obs.observe(document.body, { childList: true, subtree: true });
+              setTimeout(hideBoot, 8000);
+            } catch (e) {
+              if (bootEl) {
+                bootEl.innerHTML = '<div class="inner"><p class="kicker">Content manager</p><h1>Could not load editor</h1><p>' +
+                  String(e && e.message ? e.message : e) +
+                  '</p><p><a href="/admin/" style="color:#f4f1eb">Reload</a></p></div>';
+              }
+            }
+          };
+
+          var s = document.createElement("script");
+          s.src = "/admin/sveltia-cms.js";
+          s.onload = start;
+          s.onerror = function () {
+            s.remove();
+            var f = document.createElement("script");
+            f.src = "https://unpkg.com/@sveltia/cms@5.8.0/dist/sveltia-cms.js";
+            f.onload = start;
+            f.onerror = function () {
+              if (bootEl) bootEl.innerHTML = '<div class="inner"><p class="kicker">Content manager</p><h1>Could not load editor</h1><p>The CMS script failed to load. Check your connection and reload.</p></div>';
+            };
+            document.body.appendChild(f);
+          };
+          document.body.appendChild(s);
+        }
+
+        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+        else boot();
+      })();
+    </script>
+  </body>
+</html>
