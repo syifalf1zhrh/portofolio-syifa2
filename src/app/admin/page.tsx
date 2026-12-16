@@ -382,19 +382,26 @@ export default function AdminPage() {
   useEffect(() => {
     if (editorReady) return;
 
-    if (document.getElementById("nc-root")) {
+    const root = () => document.getElementById("nc-root");
+    const ready = () => {
+      const el = root();
+      return !!el && el.childElementCount > 0;
+    };
+
+    if (ready()) {
       setEditorReady(true);
       return;
     }
 
     const observer = new MutationObserver(() => {
-      if (document.getElementById("nc-root")) {
+      if (ready()) {
         setEditorReady(true);
         observer.disconnect();
       }
     });
 
-    observer.observe(document.body, { childList: true, subtree: true });
+    const target = root() ?? document.body;
+    observer.observe(target, { childList: true, subtree: true });
     return () => observer.disconnect();
   }, [editorReady]);
 
