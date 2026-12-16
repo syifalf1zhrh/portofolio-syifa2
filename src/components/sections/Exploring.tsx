@@ -37,28 +37,34 @@ export function Exploring() {
               className="illustration--sleeping pointer-events-none absolute -top-10 right-2 z-10 w-40 opacity-90 md:-top-12 md:right-6 md:w-52"
             />
             <div className="border border-ink p-5 pt-8 md:p-6 md:pt-9">
-              <div className="flex flex-wrap gap-3 border-b border-ink/15 pb-4" role="tablist" aria-label="Learning topics">
-                {currentlyExploring.map((topic) => {
-                  const selected = topic.id === active?.id;
-                  return (
-                    <button
-                      key={topic.id}
-                      type="button"
-                      role="tab"
-                      aria-selected={selected}
-                      className={`min-h-11 border-b px-1 py-1 text-left font-serif text-xl transition-colors md:text-2xl ${selected ? "border-ink text-ink" : "border-transparent text-ink-soft hover:text-ink"}`}
-                      onClick={() => setActiveId(topic.id)}
-                    >
-                      {topic.title}
-                    </button>
-                  );
-                })}
+              <div className="flex flex-wrap items-start justify-between gap-4 border-b border-ink/15 pb-4">
+                <div className="flex flex-wrap gap-3" role="tablist" aria-label="Learning topics">
+                  {currentlyExploring.map((topic) => {
+                    const selected = topic.id === active?.id;
+                    return (
+                      <button
+                        key={topic.id}
+                        type="button"
+                        role="tab"
+                        aria-selected={selected}
+                        className={`min-h-11 border-b px-1 py-1 text-left font-serif text-xl transition-colors md:text-2xl ${selected ? "border-ink text-ink" : "border-transparent text-ink-soft hover:text-ink"}`}
+                        onClick={() => setActiveId(topic.id)}
+                      >
+                        {topic.title}
+                      </button>
+                    );
+                  })}
+                </div>
+                <Illustration name="cloud-ai" className="w-28 shrink-0 opacity-80 md:w-40" />
               </div>
               {active ? (
-                <div className="pt-5" role="tabpanel">
-                  <p className="kicker text-ink-soft">{active.label}</p>
-                  <h3 className="mt-2 font-display text-4xl uppercase tracking-[-0.03em]">{active.title}</h3>
-                  <p className="mt-3 max-w-2xl font-serif text-xl leading-relaxed text-ink-soft">{active.note}</p>
+                <div className="grid gap-4 pt-5 md:grid-cols-[1fr_auto] md:items-end" role="tabpanel">
+                  <div>
+                    <p className="kicker text-ink-soft">{active.label}</p>
+                    <h3 className="mt-2 font-display text-4xl uppercase tracking-[-0.03em]">{active.title}</h3>
+                    <p className="mt-3 max-w-2xl font-serif text-xl leading-relaxed text-ink-soft">{active.note}</p>
+                  </div>
+                  <Illustration name="server" className="w-32 justify-self-start opacity-75 md:w-40 md:justify-self-end" />
                 </div>
               ) : null}
             </div>

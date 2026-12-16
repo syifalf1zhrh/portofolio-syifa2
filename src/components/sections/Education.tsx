@@ -28,6 +28,7 @@ export function Education() {
             <p className="mt-5 font-serif text-xl leading-snug text-ink-soft md:text-2xl">
               The academic foundation behind the labs, projects, and technical habits.
             </p>
+            <Illustration name="person-typing" className="mt-6 w-44 opacity-80 md:w-56 lg:w-full lg:max-w-[340px]" />
           </Reveal>
           <div className="min-w-0 lg:col-span-7">
             <ol className="space-y-4">
