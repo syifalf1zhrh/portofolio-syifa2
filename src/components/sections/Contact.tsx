@@ -1,6 +1,7 @@
-﻿import { hasUrl } from "@/lib/projects";
+import { hasUrl } from "@/lib/projects";
 import { profile } from "@/data/profile";
 import { Reveal } from "@/components/ui/Reveal";
+import { DrawRule } from "@/components/ui/DrawRule";
 
 export function Contact() {
   return (
@@ -14,6 +15,7 @@ export function Contact() {
                 Let&apos;s
                 <span className="block font-serif italic normal-case tracking-normal text-[0.42em] leading-tight text-ink-soft">work together</span>
               </h2>
+              <DrawRule className="mt-6 max-w-[160px] bg-ink/35" delay={0.1} />
               <p className="mt-8 max-w-md font-serif text-2xl leading-relaxed text-ink-soft">
                 If you are hiring for a first internship in IT support or infrastructure, I would be glad to hear from you.
               </p>

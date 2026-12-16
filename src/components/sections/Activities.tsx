@@ -1,5 +1,6 @@
-﻿import { experiences } from "@/data/experience";
+import { experiences } from "@/data/experience";
 import { Reveal } from "@/components/ui/Reveal";
+import { DrawRule } from "@/components/ui/DrawRule";
 
 export function Activities() {
   return (
@@ -13,6 +14,7 @@ export function Activities() {
                 Activities
                 <span className="block font-serif italic normal-case tracking-normal text-[0.42em] leading-tight text-ink-soft">& experience</span>
               </h2>
+              <DrawRule className="mt-6 max-w-[140px] bg-ink/35" delay={0.1} />
             </div>
             <p className="max-w-sm text-sm leading-7 text-ink-soft lg:col-span-5">
               No internship or professional IT job yet. These are community and event roles showing communication, coordination, documentation, and responsibility.

@@ -2,13 +2,14 @@
 import { issue } from "@/data/navigation";
 import { ProjectImage } from "@/components/ui/ProjectImage";
 import { Reveal } from "@/components/ui/Reveal";
+import { DrawRule } from "@/components/ui/DrawRule";
 
 export function Hero() {
   return (
     <section id="cover" className="section-block overflow-hidden border-b border-ink/30 pt-10 md:pt-14" aria-labelledby="cover-title">
       <div className="mx-auto max-w-6xl px-4">
         <Reveal y={14}>
-          <div className="flex items-end justify-between gap-4 border-b border-ink pb-4">
+          <div className="flex items-end justify-between gap-4 pb-4">
             <div>
               <p className="kicker text-ink-soft">{issue.magazine} / Personal Portfolio</p>
               <p className="mt-2 font-serif text-lg italic text-ink-soft">A black-and-white editorial issue by {profile.name}</p>
@@ -19,6 +20,7 @@ export function Hero() {
             </div>
           </div>
         </Reveal>
+        <DrawRule className="bg-ink" />
 
         <div className="grid gap-8 pt-8 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
@@ -75,7 +77,10 @@ export function Hero() {
                 </div>
                 <figcaption className="flex items-center justify-between gap-4 border-t border-ink px-4 py-3">
                   <span className="kicker text-ink-soft">Issue 01 / Cover still</span>
-                  <span className="font-note text-2xl text-ink-soft">scroll</span>
+                  <span className="scroll-cue font-note text-2xl text-ink-soft" aria-hidden="true">
+                    <span className="scroll-cue-line" />
+                    scroll
+                  </span>
                 </figcaption>
               </figure>
             </div>
@@ -103,7 +108,7 @@ export function Hero() {
         <div className="marquee-track">
           {Array.from({ length: 10 }).map((_, i) => (
             <span key={i} className="marquee-item">
-              IT SUPPORT • NETWORKING • LINUX • TROUBLESHOOTING • CLOUD LEARNING • AI CURIOSITY • UGM •
+              IT SUPPORT <span className="marquee-dot" /> NETWORKING <span className="marquee-dot" /> LINUX <span className="marquee-dot" /> TROUBLESHOOTING <span className="marquee-dot" /> CLOUD LEARNING <span className="marquee-dot" /> AI CURIOSITY <span className="marquee-dot" /> UGM <span className="marquee-dot" />
             </span>
           ))}
         </div>

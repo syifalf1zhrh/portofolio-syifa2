@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useEffect, useId, useRef, useState } from "react";
 import { getFeaturedProjects, getSupportingProjects } from "@/lib/projects";
@@ -6,6 +6,7 @@ import type { ProjectItem } from "@/data/projects";
 import { ProjectImage } from "@/components/ui/ProjectImage";
 import { ProjectArticle } from "@/components/projects/ProjectArticle";
 import { Reveal } from "@/components/ui/Reveal";
+import { DrawRule } from "@/components/ui/DrawRule";
 
 function StoryCard({
   project,
@@ -78,7 +79,7 @@ export function Projects() {
     <section id="projects" className="section-block border-b border-ink/30" aria-labelledby="projects-title">
       <div className="mx-auto max-w-6xl px-4">
         <Reveal>
-          <div className="grid gap-6 border-b border-ink pb-6 lg:grid-cols-12 lg:items-end">
+          <div className="grid gap-6 pb-6 lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-8">
               <p className="page-mark">04 / Selected stories</p>
               <h2 id="projects-title" className="mega mt-4 text-6xl md:text-8xl">
@@ -90,6 +91,7 @@ export function Projects() {
               Academic work and practicum labs. Every project here is based on real files, coursework, or documented contributions. New active entries can be added from the project data file.
             </p>
           </div>
+          <DrawRule className="bg-ink" delay={0.1} />
         </Reveal>
 
         <div className="mt-2">

@@ -1,6 +1,7 @@
-﻿import { profile } from "@/data/profile";
+import { profile } from "@/data/profile";
 import { ProjectImage } from "@/components/ui/ProjectImage";
 import { Reveal } from "@/components/ui/Reveal";
+import { DrawRule } from "@/components/ui/DrawRule";
 
 export function About() {
   return (
@@ -13,6 +14,7 @@ export function About() {
               About
               <span className="block font-note text-[0.55em] normal-case tracking-normal leading-none text-ink-soft">the person</span>
             </h2>
+            <DrawRule className="mt-6 max-w-[140px] bg-ink/35" delay={0.1} />
             <figure className="editorial-frame mt-8 overflow-hidden">
               <ProjectImage src={profile.portraitImage} alt={profile.portraitAlt} className="aspect-[4/5] w-full bw-image" />
               <figcaption className="border-t border-ink px-4 py-3 text-sm text-ink-soft">

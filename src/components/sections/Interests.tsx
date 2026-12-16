@@ -1,5 +1,6 @@
-﻿import { technicalInterests } from "@/data/interests";
+import { technicalInterests } from "@/data/interests";
 import { Reveal } from "@/components/ui/Reveal";
+import { DrawRule } from "@/components/ui/DrawRule";
 
 export function Interests() {
   return (
@@ -12,6 +13,7 @@ export function Interests() {
               Areas
               <span className="block italic normal-case tracking-normal font-serif text-[0.45em] leading-tight text-ink-soft">of practice & curiosity</span>
             </h2>
+            <DrawRule className="mt-6 max-w-[140px] bg-ink/35" delay={0.1} />
             <p className="mt-6 max-w-sm text-sm leading-7 text-ink-soft">
               A clear line between lab practice and topics I am still studying. Cloud and AI remain learning interests, not claimed professional skills.
             </p>

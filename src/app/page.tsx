@@ -1,4 +1,4 @@
-﻿import { About } from "@/components/sections/About";
+import { About } from "@/components/sections/About";
 import { Activities } from "@/components/sections/Activities";
 import { Contact } from "@/components/sections/Contact";
 import { Education } from "@/components/sections/Education";
@@ -11,6 +11,7 @@ import { BackToTop } from "@/components/layout/BackToTop";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { MagazineCover } from "@/components/interactions/MagazineCover";
+import { ScrollProgress } from "@/components/ui/ScrollProgress";
 import { profile } from "@/data/profile";
 
 export default function HomePage() {
@@ -29,6 +30,7 @@ export default function HomePage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <MagazineCover />
+      <ScrollProgress />
       <SiteHeader />
       <main id="content">
         <Hero />

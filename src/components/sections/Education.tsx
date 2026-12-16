@@ -1,5 +1,6 @@
-﻿import { educationList } from "@/data/education";
+import { educationList } from "@/data/education";
 import { Reveal } from "@/components/ui/Reveal";
+import { DrawRule } from "@/components/ui/DrawRule";
 
 export function Education() {
   return (
@@ -9,6 +10,7 @@ export function Education() {
           <Reveal className="lg:col-span-4">
             <p className="page-mark">06 / Campus column</p>
             <h2 id="education-title" className="mega mt-4 text-6xl md:text-7xl">Education</h2>
+            <DrawRule className="mt-6 max-w-[140px] bg-ink/35" delay={0.1} />
             <p className="mt-6 font-serif text-2xl leading-snug text-ink-soft">
               The academic foundation behind the labs, projects, and technical habits.
             </p>

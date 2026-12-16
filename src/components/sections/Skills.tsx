@@ -1,6 +1,7 @@
-﻿import Image from "next/image";
+import Image from "next/image";
 import { certifications, languages, skillGroups } from "@/data/skills";
 import { Reveal } from "@/components/ui/Reveal";
+import { DrawRule } from "@/components/ui/DrawRule";
 
 export function Skills() {
   return (
@@ -14,6 +15,7 @@ export function Skills() {
                 Skills
                 <span className="block font-note text-[0.55em] normal-case tracking-normal leading-none text-ink-soft">& tools</span>
               </h2>
+              <DrawRule className="mt-6 max-w-[140px] bg-ink/35" delay={0.1} />
             </div>
             <p className="max-w-sm text-sm leading-7 text-ink-soft lg:col-span-5">
               No percentage bars. Each item includes the context where I met it: practicum, coursework, familiarity, or a topic I am still learning.

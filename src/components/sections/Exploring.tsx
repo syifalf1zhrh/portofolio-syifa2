@@ -1,8 +1,9 @@
-﻿"use client";
+"use client";
 
 import { useState } from "react";
 import { currentlyExploring } from "@/data/interests";
 import { Reveal } from "@/components/ui/Reveal";
+import { DrawRule } from "@/components/ui/DrawRule";
 
 export function Exploring() {
   const [activeId, setActiveId] = useState(currentlyExploring[0]?.id ?? "");
@@ -18,6 +19,7 @@ export function Exploring() {
               Currently
               <span className="block font-serif italic normal-case tracking-normal text-[0.42em] leading-tight text-ink-soft">exploring</span>
             </h2>
+            <DrawRule className="mt-6 max-w-[140px] bg-ink/35" delay={0.1} />
             <p className="mt-6 text-sm leading-7 text-ink-soft">
               A small study desk. These are learning interests, not finished projects and not professional claims.
             </p>
