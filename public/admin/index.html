@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex" />
-    <title>Content Manager — Syifa Portfolio</title>
+    <title>Content Manager â€” Syifa Portfolio</title>
     <style>
       html, body { margin: 0; background: #111; color: #f4f1eb; font-family: system-ui, -apple-system, sans-serif; }
       #boot { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; padding: 2rem; background: #111; z-index: 99999; }
@@ -19,7 +19,7 @@
     <div id="boot">
       <div class="inner">
         <p class="kicker">Content manager</p>
-        <h1>Loading editor…</h1>
+        <h1>Loading editorâ€¦</h1>
         <p>Sign in with Token using a GitHub personal access token. No OAuth app or Vercel environment variable is needed.</p>
       </div>
     </div>
@@ -231,7 +231,16 @@
                         { label: "Title", name: "title", widget: "string" },
                         { label: "Issuer", name: "issuer", widget: "string" },
                         { label: "Year", name: "year", widget: "string" },
-                        { label: "Group", name: "group", widget: "string" }
+                        { label: "Group", name: "group", widget: "string" },
+                        {
+                          label: "Certificate image (optional)",
+                          name: "image",
+                          widget: "image",
+                          required: false,
+                          media_folder: "public/images/certificates",
+                          public_folder: "/images/certificates"
+                        },
+                        { label: "Certificate image alt text (optional)", name: "imageAlt", widget: "string", required: false }
                       ]
                     },
                     {

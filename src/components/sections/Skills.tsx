@@ -1,4 +1,5 @@
-﻿import { certifications, languages, skillGroups } from "@/data/skills";
+﻿import Image from "next/image";
+import { certifications, languages, skillGroups } from "@/data/skills";
 import { Reveal } from "@/components/ui/Reveal";
 
 export function Skills() {
@@ -49,13 +50,38 @@ export function Skills() {
               <h3 id="certs-title" className="mt-3 font-display text-4xl uppercase tracking-[-0.02em]">Learning record</h3>
               <ul className="mt-5 divide-y divide-ink/15 border-t border-b border-ink/15">
                 {certifications.map((item) => (
-                  <li key={item.title} className="grid gap-1 py-4 md:grid-cols-12 md:gap-4">
-                    <p className="font-serif text-xl md:col-span-7">{item.title}</p>
-                    <p className="text-sm text-ink-soft md:col-span-3">{item.issuer}</p>
-                    <p className="kicker text-ink-soft md:col-span-2 md:text-right">{item.year}</p>
+                  <li key={item.title} className="grid gap-3 py-4 md:grid-cols-12 md:items-start md:gap-4">
+                    <div className={item.image ? "md:col-span-6" : "md:col-span-7"}>
+                      <p className="font-serif text-xl">{item.title}</p>
+                      {item.image ? <p className="mt-2 text-sm text-ink-soft md:hidden">{item.issuer}</p> : null}
+                    </div>
+                    <p className={`text-sm text-ink-soft ${item.image ? "hidden md:block md:col-span-3" : "md:col-span-3"}`}>{item.issuer}</p>
+                    <div className="flex items-start justify-between gap-3 md:col-span-2 md:block">
+                      <p className="kicker text-ink-soft md:text-right">{item.year}</p>
+                      {item.image ? (
+                        <a
+                          href={item.image}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="mt-0 block w-24 shrink-0 border border-ink/20 bg-cream md:mt-3 md:ml-auto md:w-full"
+                          aria-label={`Open certificate image for ${item.title}`}
+                        >
+                          <Image
+                            src={item.image}
+                            alt={item.imageAlt || `${item.title} certificate`}
+                            width={320}
+                            height={220}
+                            className="h-auto w-full bw-image"
+                          />
+                        </a>
+                      ) : null}
+                    </div>
                   </li>
                 ))}
               </ul>
+              <p className="mt-4 text-xs leading-6 text-ink-soft">
+                Certificate images can be added from the CMS (Skills &amp; Certificates).
+              </p>
             </section>
           </Reveal>
           <Reveal className="lg:col-span-5" delay={0.1}>

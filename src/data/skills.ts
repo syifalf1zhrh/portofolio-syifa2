@@ -24,6 +24,8 @@ export interface CertificationItem {
   issuer: string;
   year: string;
   group: string;
+  image?: string;
+  imageAlt?: string;
 }
 
 export interface LanguageItem {
