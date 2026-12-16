@@ -8,6 +8,7 @@ import { ProjectArticle } from "@/components/projects/ProjectArticle";
 import { Reveal } from "@/components/ui/Reveal";
 import { DrawRule } from "@/components/ui/DrawRule";
 import { Illustration } from "@/components/ui/Illustration";
+import { DoodleRail } from "@/components/ui/DoodleRail";
 
 function StoryCard({
   project,
@@ -78,6 +79,7 @@ export function Projects() {
 
   return (
     <section id="projects" className="section-block border-b border-ink/30" aria-labelledby="projects-title">
+      <DoodleRail names={["terminal", "person-typing", "mouse", "server"]} side="left" />
       <div className="mx-auto max-w-6xl px-4">
         <Reveal>
           <div className="grid gap-5 pb-4 lg:grid-cols-12 lg:items-end">
@@ -92,7 +94,10 @@ export function Projects() {
               <p className="max-w-sm text-sm leading-6 text-ink-soft">
                 Academic work and practicum labs. Every project here is based on real files, coursework, or documented contributions. New active entries can be added from the project data file.
               </p>
-              <Illustration name="projects" className="w-20 shrink-0 opacity-70" />
+              <div className="flex shrink-0 items-center gap-2">
+                <Illustration name="person-typing" className="hidden w-14 opacity-70 md:block" />
+                <Illustration name="projects" className="w-20 opacity-70" />
+              </div>
             </div>
           </div>
           <DrawRule className="bg-ink" delay={0.1} />

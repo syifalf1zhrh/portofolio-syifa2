@@ -2,10 +2,12 @@ import { educationList } from "@/data/education";
 import { Reveal } from "@/components/ui/Reveal";
 import { DrawRule } from "@/components/ui/DrawRule";
 import { Illustration } from "@/components/ui/Illustration";
+import { DoodleRail } from "@/components/ui/DoodleRail";
 
 export function Education() {
   return (
     <section id="education" className="section-block border-b border-ink/30 bg-[#ece8e1]" aria-labelledby="education-title">
+      <DoodleRail names={["books", "sticky", "globe", "lightbulb"]} side="left" />
       <div className="mx-auto max-w-6xl px-4">
         <div className="grid gap-6 lg:grid-cols-12 lg:items-start lg:gap-10">
           <Reveal className="min-w-0 lg:col-span-5">
@@ -17,7 +19,10 @@ export function Education() {
               >
                 Education
               </h2>
-              <Illustration name="books" className="hidden w-20 shrink-0 opacity-70 sm:block md:w-24" />
+              <div className="flex shrink-0 items-center gap-2">
+                <Illustration name="globe" className="hidden w-12 opacity-70 md:block" />
+                <Illustration name="books" className="hidden w-20 opacity-70 sm:block md:w-24" />
+              </div>
             </div>
             <DrawRule className="mt-5 max-w-[130px] bg-ink/35" delay={0.1} />
             <p className="mt-5 font-serif text-xl leading-snug text-ink-soft md:text-2xl">

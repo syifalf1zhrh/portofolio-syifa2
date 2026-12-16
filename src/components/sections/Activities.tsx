@@ -2,10 +2,12 @@ import { experiences } from "@/data/experience";
 import { Reveal } from "@/components/ui/Reveal";
 import { DrawRule } from "@/components/ui/DrawRule";
 import { Illustration } from "@/components/ui/Illustration";
+import { DoodleRail } from "@/components/ui/DoodleRail";
 
 export function Activities() {
   return (
     <section id="activities" className="section-block border-b border-ink/30" aria-labelledby="activities-title">
+      <DoodleRail names={["megaphone", "headphones", "clock", "sticky"]} />
       <div className="mx-auto max-w-6xl px-4">
         <Reveal>
           <div className="grid gap-5 lg:grid-cols-12 lg:items-end">
@@ -16,7 +18,10 @@ export function Activities() {
                   Activities
                   <span className="block font-serif italic normal-case tracking-normal text-[0.42em] leading-tight text-ink-soft">& experience</span>
                 </h2>
-                <Illustration name="clock" className="hidden w-20 shrink-0 opacity-70 sm:block" />
+                <div className="flex shrink-0 items-center gap-2">
+                  <Illustration name="megaphone" className="hidden w-14 opacity-70 md:block" />
+                  <Illustration name="clock" className="hidden w-20 opacity-70 sm:block" />
+                </div>
               </div>
               <DrawRule className="mt-4 max-w-[140px] bg-ink/35" delay={0.1} />
             </div>

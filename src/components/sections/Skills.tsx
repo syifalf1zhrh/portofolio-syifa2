@@ -3,10 +3,12 @@ import { certifications, languages, skillGroups } from "@/data/skills";
 import { Reveal } from "@/components/ui/Reveal";
 import { DrawRule } from "@/components/ui/DrawRule";
 import { Illustration } from "@/components/ui/Illustration";
+import { DoodleRail } from "@/components/ui/DoodleRail";
 
 export function Skills() {
   return (
     <section id="skills" className="section-block border-b border-ink/30" aria-labelledby="skills-title">
+      <DoodleRail names={["server", "cable", "coffee", "mouse"]} />
       <div className="mx-auto max-w-6xl px-4">
         <Reveal>
           <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
@@ -22,7 +24,10 @@ export function Skills() {
               <p className="max-w-sm text-sm leading-6 text-ink-soft">
                 No percentage bars. Each item includes the context where I met it: practicum, coursework, familiarity, or a topic I am still learning.
               </p>
-              <Illustration name="network" className="mt-4 w-28 opacity-70 md:w-36" />
+              <div className="mt-4 flex items-end gap-3">
+                <Illustration name="network" className="w-28 opacity-70 md:w-36" />
+                <Illustration name="server" className="hidden w-14 shrink-0 opacity-70 md:block" />
+              </div>
             </div>
           </div>
         </Reveal>

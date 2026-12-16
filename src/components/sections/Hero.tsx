@@ -4,10 +4,12 @@ import { ProjectImage } from "@/components/ui/ProjectImage";
 import { Reveal } from "@/components/ui/Reveal";
 import { DrawRule } from "@/components/ui/DrawRule";
 import { Illustration } from "@/components/ui/Illustration";
+import { DoodleRail } from "@/components/ui/DoodleRail";
 
 export function Hero() {
   return (
     <section id="cover" className="section-block overflow-hidden border-b border-ink/30 pt-10 md:pt-14" aria-labelledby="cover-title">
+      <DoodleRail names={["person-typing", "server", "mouse", "cable"]} />
       <div className="mx-auto max-w-6xl px-4">
         <Reveal y={14}>
           <div className="flex items-end justify-between gap-4 pb-3">
@@ -16,6 +18,7 @@ export function Hero() {
               <p className="mt-1 font-serif text-lg italic text-ink-soft">A black-and-white editorial issue by {profile.name}</p>
             </div>
             <div className="hidden items-center gap-3 md:flex">
+              <Illustration name="person-typing" className="w-14 opacity-70" />
               <Illustration name="clock" className="w-12 opacity-70" />
               <div className="text-right">
                 <p className="kicker text-ink-soft">Vol. {issue.number}</p>

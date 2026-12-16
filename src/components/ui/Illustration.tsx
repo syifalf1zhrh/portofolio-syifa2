@@ -1,6 +1,6 @@
 import Image from "next/image";
 
-type IllustrationName =
+export type IllustrationName =
   | "desk"
   | "network"
   | "projects"
@@ -10,7 +10,19 @@ type IllustrationName =
   | "coffee"
   | "books"
   | "terminal"
-  | "clock";
+  | "clock"
+  | "person-typing"
+  | "server"
+  | "mouse"
+  | "magnifier"
+  | "sticky"
+  | "lightbulb"
+  | "headphones"
+  | "plant"
+  | "cable"
+  | "globe"
+  | "megaphone"
+  | "phone";
 
 const sources: Record<IllustrationName, string> = {
   desk: "/images/illustrations/desk.svg",
@@ -23,6 +35,18 @@ const sources: Record<IllustrationName, string> = {
   books: "/images/illustrations/books.svg",
   terminal: "/images/illustrations/terminal.svg",
   clock: "/images/illustrations/clock.svg",
+  "person-typing": "/images/illustrations/person-typing.svg",
+  server: "/images/illustrations/server.svg",
+  mouse: "/images/illustrations/mouse.svg",
+  magnifier: "/images/illustrations/magnifier.svg",
+  sticky: "/images/illustrations/sticky.svg",
+  lightbulb: "/images/illustrations/lightbulb.svg",
+  headphones: "/images/illustrations/headphones.svg",
+  plant: "/images/illustrations/plant.svg",
+  cable: "/images/illustrations/cable.svg",
+  globe: "/images/illustrations/globe.svg",
+  megaphone: "/images/illustrations/megaphone.svg",
+  phone: "/images/illustrations/phone.svg",
 };
 
 const alts: Record<IllustrationName, string> = {
@@ -36,6 +60,18 @@ const alts: Record<IllustrationName, string> = {
   books: "Line drawing of a stack of books with a bookmark",
   terminal: "Line drawing of a code terminal window",
   clock: "Line drawing of an alarm clock",
+  "person-typing": "Line drawing of a person typing on a laptop",
+  server: "Line drawing of a server rack",
+  mouse: "Line drawing of a computer mouse",
+  magnifier: "Line drawing of a magnifying glass over a document",
+  sticky: "Line drawing of stacked sticky notes",
+  lightbulb: "Line drawing of a light bulb with rays",
+  headphones: "Line drawing of headphones",
+  plant: "Line drawing of a small potted plant",
+  cable: "Line drawing of a network cable plug",
+  globe: "Line drawing of a globe on a stand",
+  megaphone: "Line drawing of a megaphone",
+  phone: "Line drawing of a telephone",
 };
 
 export function Illustration({

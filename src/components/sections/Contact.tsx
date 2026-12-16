@@ -3,10 +3,12 @@ import { profile } from "@/data/profile";
 import { Reveal } from "@/components/ui/Reveal";
 import { DrawRule } from "@/components/ui/DrawRule";
 import { Illustration } from "@/components/ui/Illustration";
+import { DoodleRail } from "@/components/ui/DoodleRail";
 
 export function Contact() {
   return (
     <section id="contact" className="section-block bg-paper" aria-labelledby="contact-title">
+      <DoodleRail names={["phone", "mail", "plant", "coffee"]} />
       <div className="mx-auto max-w-6xl px-4">
         <Reveal y={20}>
           <div className="grid gap-6 border border-ink p-5 md:p-7 lg:grid-cols-12">
@@ -19,7 +21,10 @@ export function Contact() {
                     <span className="block font-serif italic normal-case tracking-normal text-[0.42em] leading-tight text-ink-soft">work together</span>
                   </h2>
                 </div>
-                <Illustration name="mail" className="w-24 shrink-0 opacity-70 md:w-28" />
+                <div className="flex shrink-0 items-center gap-2">
+                  <Illustration name="phone" className="hidden w-12 opacity-70 md:block" />
+                  <Illustration name="mail" className="w-24 opacity-70 md:w-28" />
+                </div>
               </div>
               <DrawRule className="mt-4 max-w-[160px] bg-ink/35" delay={0.1} />
               <p className="mt-5 max-w-md font-serif text-xl leading-relaxed text-ink-soft">

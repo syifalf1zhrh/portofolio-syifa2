@@ -3,10 +3,12 @@ import { ProjectImage } from "@/components/ui/ProjectImage";
 import { Reveal } from "@/components/ui/Reveal";
 import { DrawRule } from "@/components/ui/DrawRule";
 import { Illustration } from "@/components/ui/Illustration";
+import { DoodleRail } from "@/components/ui/DoodleRail";
 
 export function About() {
   return (
     <section id="about" className="section-block border-b border-ink/30" aria-labelledby="about-title">
+      <DoodleRail names={["sticky", "plant", "headphones", "coffee"]} side="left" />
       <div className="mx-auto max-w-6xl px-4">
         <div className="grid gap-6 lg:grid-cols-12">
           <Reveal className="lg:col-span-5">
@@ -31,7 +33,10 @@ export function About() {
                   A student learning the real shape of systems, support, and responsibility.
                 </p>
               </Reveal>
-              <Illustration name="desk" className="w-20 shrink-0 opacity-70 sm:w-28" />
+              <div className="flex shrink-0 items-center gap-2">
+                <Illustration name="sticky" className="hidden w-14 opacity-70 md:block" />
+                <Illustration name="desk" className="w-20 opacity-70 sm:w-28" />
+              </div>
             </div>
             <div className="mt-5 grid gap-5 md:grid-cols-[1fr_200px]">
               <div className="space-y-4 text-sm leading-7 text-ink-soft">

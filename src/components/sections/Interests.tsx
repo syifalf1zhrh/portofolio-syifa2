@@ -2,10 +2,12 @@ import { technicalInterests } from "@/data/interests";
 import { Reveal } from "@/components/ui/Reveal";
 import { DrawRule } from "@/components/ui/DrawRule";
 import { Illustration } from "@/components/ui/Illustration";
+import { DoodleRail } from "@/components/ui/DoodleRail";
 
 export function Interests() {
   return (
     <section id="interests" className="section-block border-b border-ink/30" aria-labelledby="interests-title">
+      <DoodleRail names={["magnifier", "globe", "lightbulb", "mouse"]} />
       <div className="mx-auto max-w-6xl px-4">
         <div className="grid gap-6 lg:grid-cols-12">
           <Reveal className="lg:col-span-4">
@@ -18,7 +20,10 @@ export function Interests() {
             <p className="mt-4 max-w-sm text-sm leading-6 text-ink-soft">
               A clear line between lab practice and topics I am still studying. Cloud and AI remain learning interests, not claimed professional skills.
             </p>
-            <Illustration name="network" className="mt-5 w-28 opacity-70 lg:w-full" />
+            <div className="mt-5 flex items-end gap-3">
+              <Illustration name="network" className="w-28 opacity-70 lg:w-full" />
+              <Illustration name="magnifier" className="hidden w-14 shrink-0 opacity-70 lg:block" />
+            </div>
           </Reveal>
           <div className="lg:col-span-8">
             <ol className="divide-y divide-ink/20 border-t border-b border-ink/20">

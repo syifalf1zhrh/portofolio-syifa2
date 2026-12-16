@@ -5,6 +5,7 @@ import { currentlyExploring } from "@/data/interests";
 import { Reveal } from "@/components/ui/Reveal";
 import { DrawRule } from "@/components/ui/DrawRule";
 import { Illustration } from "@/components/ui/Illustration";
+import { DoodleRail } from "@/components/ui/DoodleRail";
 
 export function Exploring() {
   const [activeId, setActiveId] = useState(currentlyExploring[0]?.id ?? "");
@@ -12,6 +13,7 @@ export function Exploring() {
 
   return (
     <section id="exploring" className="section-block border-b border-ink/30" aria-labelledby="exploring-title">
+      <DoodleRail names={["lightbulb", "magnifier", "plant", "headphones"]} side="left" />
       <div className="mx-auto max-w-6xl px-4">
         <div className="grid gap-6 lg:grid-cols-12">
           <Reveal className="lg:col-span-4">
@@ -24,7 +26,10 @@ export function Exploring() {
             <p className="mt-4 text-sm leading-6 text-ink-soft">
               A small study desk. These are learning interests, not finished projects and not professional claims.
             </p>
-            <Illustration name="cloud-ai" className="mt-5 w-28 opacity-70 lg:w-full" />
+            <div className="mt-5 flex items-end gap-3">
+              <Illustration name="cloud-ai" className="w-28 opacity-70 lg:w-full" />
+              <Illustration name="lightbulb" className="hidden w-14 shrink-0 opacity-70 lg:block" />
+            </div>
           </Reveal>
           <Reveal className="relative min-w-0 lg:col-span-8" delay={0.08} y={18}>
             <Illustration
