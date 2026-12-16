@@ -2,6 +2,7 @@ import { hasUrl } from "@/lib/projects";
 import { profile } from "@/data/profile";
 import { Reveal } from "@/components/ui/Reveal";
 import { DrawRule } from "@/components/ui/DrawRule";
+import { Illustration } from "@/components/ui/Illustration";
 
 export function Contact() {
   return (
@@ -10,11 +11,16 @@ export function Contact() {
         <Reveal y={20}>
           <div className="grid gap-10 border border-ink p-6 md:p-10 lg:grid-cols-12">
             <div className="lg:col-span-6">
-              <p className="page-mark">09 / Back cover</p>
-              <h2 id="contact-title" className="mega mt-4 text-6xl md:text-8xl">
-                Let&apos;s
-                <span className="block font-serif italic normal-case tracking-normal text-[0.42em] leading-tight text-ink-soft">work together</span>
-              </h2>
+              <div className="flex items-start justify-between gap-4">
+                <div>
+                  <p className="page-mark">09 / Back cover</p>
+                  <h2 id="contact-title" className="mega mt-4 text-6xl md:text-8xl">
+                    Let&apos;s
+                    <span className="block font-serif italic normal-case tracking-normal text-[0.42em] leading-tight text-ink-soft">work together</span>
+                  </h2>
+                </div>
+                <Illustration name="mail" className="hidden w-24 shrink-0 opacity-70 sm:block md:w-28" />
+              </div>
               <DrawRule className="mt-6 max-w-[160px] bg-ink/35" delay={0.1} />
               <p className="mt-8 max-w-md font-serif text-2xl leading-relaxed text-ink-soft">
                 If you are hiring for a first internship in IT support or infrastructure, I would be glad to hear from you.

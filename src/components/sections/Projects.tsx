@@ -7,6 +7,7 @@ import { ProjectImage } from "@/components/ui/ProjectImage";
 import { ProjectArticle } from "@/components/projects/ProjectArticle";
 import { Reveal } from "@/components/ui/Reveal";
 import { DrawRule } from "@/components/ui/DrawRule";
+import { Illustration } from "@/components/ui/Illustration";
 
 function StoryCard({
   project,
@@ -87,9 +88,12 @@ export function Projects() {
                 <span className="block font-serif italic normal-case tracking-normal text-[0.42em] leading-tight text-ink-soft">editorials</span>
               </h2>
             </div>
-            <p className="max-w-sm text-sm leading-7 text-ink-soft lg:col-span-4">
-              Academic work and practicum labs. Every project here is based on real files, coursework, or documented contributions. New active entries can be added from the project data file.
-            </p>
+            <div className="flex items-end justify-between gap-4 lg:col-span-4">
+              <p className="max-w-sm text-sm leading-7 text-ink-soft">
+                Academic work and practicum labs. Every project here is based on real files, coursework, or documented contributions. New active entries can be added from the project data file.
+              </p>
+              <Illustration name="projects" className="hidden w-20 shrink-0 opacity-70 md:block" />
+            </div>
           </div>
           <DrawRule className="bg-ink" delay={0.1} />
         </Reveal>

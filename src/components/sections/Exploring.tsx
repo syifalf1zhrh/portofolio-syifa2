@@ -4,6 +4,7 @@ import { useState } from "react";
 import { currentlyExploring } from "@/data/interests";
 import { Reveal } from "@/components/ui/Reveal";
 import { DrawRule } from "@/components/ui/DrawRule";
+import { Illustration } from "@/components/ui/Illustration";
 
 export function Exploring() {
   const [activeId, setActiveId] = useState(currentlyExploring[0]?.id ?? "");
@@ -23,6 +24,7 @@ export function Exploring() {
             <p className="mt-6 text-sm leading-7 text-ink-soft">
               A small study desk. These are learning interests, not finished projects and not professional claims.
             </p>
+            <Illustration name="cloud-ai" className="mt-8 w-28 opacity-70 lg:w-full" />
           </Reveal>
           <Reveal className="lg:col-span-8" delay={0.08} y={18}>
             <div className="border border-ink p-6 md:p-8">

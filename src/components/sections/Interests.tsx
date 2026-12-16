@@ -1,6 +1,7 @@
 import { technicalInterests } from "@/data/interests";
 import { Reveal } from "@/components/ui/Reveal";
 import { DrawRule } from "@/components/ui/DrawRule";
+import { Illustration } from "@/components/ui/Illustration";
 
 export function Interests() {
   return (
@@ -17,6 +18,7 @@ export function Interests() {
             <p className="mt-6 max-w-sm text-sm leading-7 text-ink-soft">
               A clear line between lab practice and topics I am still studying. Cloud and AI remain learning interests, not claimed professional skills.
             </p>
+            <Illustration name="network" className="mt-8 w-28 opacity-70 lg:w-full" />
           </Reveal>
           <div className="lg:col-span-8">
             <ol className="divide-y divide-ink/20 border-t border-b border-ink/20">

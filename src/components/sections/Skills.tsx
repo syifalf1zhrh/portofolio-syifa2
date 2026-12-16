@@ -2,6 +2,7 @@ import Image from "next/image";
 import { certifications, languages, skillGroups } from "@/data/skills";
 import { Reveal } from "@/components/ui/Reveal";
 import { DrawRule } from "@/components/ui/DrawRule";
+import { Illustration } from "@/components/ui/Illustration";
 
 export function Skills() {
   return (
@@ -17,9 +18,12 @@ export function Skills() {
               </h2>
               <DrawRule className="mt-6 max-w-[140px] bg-ink/35" delay={0.1} />
             </div>
-            <p className="max-w-sm text-sm leading-7 text-ink-soft lg:col-span-5">
-              No percentage bars. Each item includes the context where I met it: practicum, coursework, familiarity, or a topic I am still learning.
-            </p>
+            <div className="lg:col-span-5">
+              <p className="max-w-sm text-sm leading-7 text-ink-soft">
+                No percentage bars. Each item includes the context where I met it: practicum, coursework, familiarity, or a topic I am still learning.
+              </p>
+              <Illustration name="network" className="mt-5 w-28 opacity-70 md:w-36" />
+            </div>
           </div>
         </Reveal>
 

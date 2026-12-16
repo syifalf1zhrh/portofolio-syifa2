@@ -2,6 +2,7 @@ import { profile } from "@/data/profile";
 import { ProjectImage } from "@/components/ui/ProjectImage";
 import { Reveal } from "@/components/ui/Reveal";
 import { DrawRule } from "@/components/ui/DrawRule";
+import { Illustration } from "@/components/ui/Illustration";
 
 export function About() {
   return (
@@ -24,11 +25,14 @@ export function About() {
           </Reveal>
 
           <div className="lg:col-span-7 lg:pt-16">
-            <Reveal delay={0.08} y={18}>
-              <p className="pull-quote max-w-3xl">
-                A student learning the real shape of systems, support, and responsibility.
-              </p>
-            </Reveal>
+            <div className="flex items-end justify-between gap-4">
+              <Reveal delay={0.08} y={18}>
+                <p className="pull-quote max-w-3xl">
+                  A student learning the real shape of systems, support, and responsibility.
+                </p>
+              </Reveal>
+              <Illustration name="desk" className="hidden w-28 shrink-0 opacity-70 lg:block" />
+            </div>
             <div className="mt-8 grid gap-8 md:grid-cols-[1fr_220px]">
               <div className="space-y-5 text-base leading-8 text-ink-soft">
                 {profile.aboutParagraphs.map((paragraph, i) => (
