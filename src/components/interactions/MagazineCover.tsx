@@ -19,7 +19,7 @@ export function MagazineCover() {
     if (opening) return;
     window.sessionStorage.setItem("magazine-opened", "1");
     setOpening(true);
-    window.setTimeout(() => setVisible(false), 1600);
+    window.setTimeout(() => setVisible(false), 1700);
   };
 
   if (!visible) return null;
@@ -31,92 +31,118 @@ export function MagazineCover() {
       role="dialog"
       aria-modal="true"
     >
-      <div className="mag-cover-stage">
-        <p className="mag-cover-hint">{issue.magazine} / Portfolio issue</p>
+      <div className="mag-scene">
+        <p className="mag-cover-hint">{issue.magazine} / Click to open</p>
 
-        <div className={`mag-book ${opening ? "is-opening" : ""}`} aria-hidden={opening ? "true" : undefined}>
-          <div className="mag-sheet mag-sheet-left">
-            <div className="mag-page mag-page-inside-left">
+        <div className={`mag-issue ${opening ? "is-opening" : ""}`}>
+          {/* Inside page (revealed when cover opens) */}
+          <div className="mag-inside" aria-hidden="true">
+            <div className="mag-inside-paper">
               <div className="mag-inside-top">
-                <p className="cover-kicker">Inside this issue</p>
-                <p className="mag-inside-vol">Vol. {issue.number} / 2026</p>
+                <p className="mag-inside-kicker">Inside the issue</p>
+                <p className="mag-inside-kicker">Vol. {issue.number} / 2026</p>
               </div>
 
-              <div className="mag-inside-profile">
+              <div className="mag-inside-grid">
                 <div className="mag-inside-photo">
                   <Image
                     src={profile.portraitImage}
-                    alt={profile.portraitAlt}
+                    alt=""
                     fill
-                    sizes="280px"
+                    sizes="320px"
                     className="object-cover object-top grayscale"
                     priority
                   />
                 </div>
-                <p className="mag-inside-label">Profile</p>
-                <p className="mag-inside-name">{profile.name}</p>
-                <p className="mag-inside-role">IT Support &amp; Infrastructure</p>
+                <div className="mag-inside-copy">
+                  <p className="mag-inside-label">Portfolio of</p>
+                  <p className="mag-inside-name">
+                    Syifa
+                    <span>Alfi Zahrah</span>
+                  </p>
+                  <div className="mag-inside-rule" />
+                  <p className="mag-inside-role">IT Support &amp; Infrastructure</p>
+                  <p className="mag-inside-note">{profile.careerDirection}</p>
+                </div>
               </div>
 
               <div className="mag-inside-bottom">
-                <p>{issue.place}</p>
-                <p>{issue.kicker}</p>
+                <span>{issue.place}</span>
+                <span>Universitas Gadjah Mada</span>
+                <span>{issue.kicker}</span>
               </div>
             </div>
           </div>
 
-          <div className="mag-sheet mag-sheet-right">
-            <div className="mag-page mag-page-cover">
-              <div className="mag-cover-bg" aria-hidden="true">
+          {/* Cover (flips open like a real magazine) */}
+          <button
+            type="button"
+            className={`mag-cover-flip ${opening ? "is-opening" : ""}`}
+            onClick={openMagazine}
+            aria-label="Open the issue"
+          >
+            <span className="mag-cover-face mag-cover-front">
+              <span className="mag-cover-bg" aria-hidden="true">
                 <Image
                   src={profile.heroImage}
                   alt=""
                   fill
-                  sizes="(min-width: 900px) 45vw, 92vw"
+                  sizes="(min-width: 900px) 560px, 92vw"
                   className="object-cover"
                   priority
                 />
-              </div>
-              <div className="mag-cover-overlay" aria-hidden="true" />
-
-              <div className="mag-cover-content">
-                <div>
-                  <p className="cover-kicker">{issue.magazine} / Portfolio Issue / {issue.place}</p>
-                  <div className="cover-line" />
-                  <div className="cover-meta">
+              </span>
+              <span className="mag-cover-overlay" aria-hidden="true" />
+              <span className="mag-cover-content">
+                <span className="mag-cover-top">
+                  <span className="cover-kicker">{issue.magazine} / Portfolio Issue / {issue.place}</span>
+                  <span className="cover-line" />
+                  <span className="cover-meta">
                     <span>Vol. {issue.number}</span>
                     <span>{issue.kicker}</span>
                     <span>2026</span>
-                  </div>
-                </div>
+                  </span>
+                </span>
 
-                <div className="mag-cover-center">
-                  <p className="cover-kicker" style={{ marginBottom: ".75rem" }}>A personal editorial portfolio</p>
-                  <h1 className="cover-name">
+                <span className="mag-cover-center">
+                  <span className="cover-kicker" style={{ marginBottom: ".75rem", display: "block" }}>
+                    A personal editorial portfolio
+                  </span>
+                  <span className="cover-name">
                     Syifa
                     <span className="script">Alfi</span>
                     Zahrah
-                  </h1>
-                  <p className="mag-cover-deck">{profile.headline}</p>
-                </div>
+                  </span>
+                  <span className="mag-cover-deck">{profile.headline}</span>
+                </span>
 
-                <div>
-                  <div className="cover-line" />
-                  <div className="cover-meta" style={{ marginBottom: "0.5rem" }}>
+                <span className="mag-cover-bottom">
+                  <span className="cover-line" />
+                  <span className="cover-meta" style={{ marginBottom: "1.1rem" }}>
                     <span>IT Support / Infrastructure</span>
                     <span>UGM</span>
                     <span>Yogyakarta</span>
-                  </div>
-                  <button type="button" className="cover-open-btn" onClick={openMagazine}>
-                    Open the issue
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
+                  </span>
+                  <span className="cover-open-btn" aria-hidden="true">Open the issue</span>
+                </span>
+              </span>
+            </span>
 
-          <div className="mag-spine" aria-hidden="true" />
+            {/* Back of the cover (seen briefly during flip) */}
+            <span className="mag-cover-face mag-cover-back" aria-hidden="true">
+              <span className="mag-cover-back-paper">
+                <span className="mag-cover-back-inner">
+                  <span className="mag-back-label">{issue.magazine}</span>
+                  <span className="mag-back-rule" />
+                  <span className="mag-back-name">Syifa Alfi Zahrah</span>
+                  <span className="mag-back-small">Portfolio Issue / {issue.place}</span>
+                </span>
+              </span>
+            </span>
+          </button>
         </div>
+
+        <p className="mag-cover-subhint">Tap the cover to open</p>
       </div>
     </div>
   );
