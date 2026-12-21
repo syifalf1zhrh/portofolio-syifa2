@@ -27,4 +27,4 @@ export interface ProfileData {
   availability: string;
 }
 
-export const profile: ProfileData = data.profile as unknown as ProfileData;
+export const profile: ProfileData = data as unknown as ProfileData;
